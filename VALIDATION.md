@@ -1,10 +1,11 @@
-# Vérifications de la version Workers
+# Vérification v0.2
 
-- npm ci exécuté depuis le lockfile : installation réussie ; zéro vulnérabilité signalée par npm à la vérification.
-- Quinze tests ciblés réussis : configuration fermée, origine, identité non signée, rôles, échappement HTML, taille de requête et JSON invalide.
-- Build React et pré-rendu français/arabe réussis.
-- `wrangler deploy --dry-run` avec Node 22 : bundle Worker et assets valides, pas d’erreur de point d’entrée. Ce contrôle ne contacte pas le compte cible et ne prouve pas ses autorisations.
-- Aucun déploiement distant ni envoi réel effectué. La base D1 et les identifiants réels doivent être fournis par le propriétaire.
-- Recette complète Access, rôles réels, D1 distant, Turnstile sur le vrai domaine, modèles WhatsApp et réceptions e-mail/WhatsApp : à réaliser avant activation.
+- 18 tests automatisés réussis : contrôles API et accès, routage Worker, partage du chargeur Turnstile et diagnostics traduits.
+- Build React et pré-rendu FR/AR réussis ; le mode aperçu est désactivé explicitement dans les builds de production.
+- Packaging Worker avec `wrangler deploy --dry-run` réussi et binding DB attendu identifié. Aucun déploiement distant effectué par l’assistant.
+- Aperçu HTML testé avec Chromium : recherche, fermeture Échap, informations, bascule FR/AR, menu mobile RTL, liens légaux et formulaire simulé. Aucune erreur JavaScript détectée dans ce parcours d’aperçu.
+- Aucune migration ajoutée, aucun changement de schéma, aucune suppression de données ou modification distante de secrets.
 
-Cette version ne prétend pas être un logiciel médical certifié ni une solution juridiquement approuvée.
+À tester après déploiement : session Access réelle existante, récupération des demandes/articles existants, contrôle Turnstile réel sur le domaine autorisé et enregistrement d’une demande fictive. La réussite de Turnstile ne peut pas être garantie par le build ni par un aperçu HTML local.
+
+E-mails/WhatsApp restent désactivés. Aucune nouvelle validation médicale, légale ou de performance SEO n’est prétendue. Les pages légales préparatoires et contenus démonstratifs restent à finaliser selon les pratiques réelles du cabinet.

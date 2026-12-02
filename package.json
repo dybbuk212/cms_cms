@@ -1,18 +1,19 @@
 {
   "name": "cms-cms",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "node scripts/build.mjs",
     "preview": "wrangler dev --ip 0.0.0.0",
-    "db:local": "wrangler d1 migrations apply cabinet --local",
-    "db:remote": "wrangler d1 migrations apply cabinet --remote",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "db:remote": "wrangler d1 migrations apply DB --remote",
     "deploy": "wrangler deploy",
     "test": "node --test tests/*.test.mjs",
     "deploy:full": "npm run build && wrangler deploy",
-    "check:worker": "wrangler deploy --dry-run --outdir .worker-check"
+    "check:worker": "wrangler deploy --dry-run --outdir .worker-check",
+    "preview:html": "node scripts/export-preview.mjs"
   },
   "dependencies": {
     "jose": "^6.0.0",

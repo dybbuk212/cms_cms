@@ -31,5 +31,6 @@ Aucune durée de conservation n’est imposée par défaut et aucune purge des d
 
 Les secrets de votre capture ne sont pas accessibles dans cette conversation : leurs valeurs ne sont ni copiées ni devinées dans le projet. Aucune clé n’est intégrée au client React.
 
-## Premier déploiement public
-Le binding D1 est volontairement absent du fichier principal tant que son ID réel est inconnu. Voir README.md et wrangler.d1.example.jsonc pour l’ajouter. Le site public fonctionne mais le CMS et les demandes restent inactifs. Aucun secret réel n’est inclus.
+
+## État de cette mise à jour v0.2
+Worker cms-cms et base dermatologue-tanger-cms existants. Le binding DB et son ID réel sont déjà inscrits dans wrangler.jsonc. BOOKING_ENABLED et LEGAL_READY restent true comme dans votre configuration communiquée ; NOTIFICATIONS_ENABLED reste false. SITE_URL reste https://cms-cms.jkharchafi.workers.dev pour ne pas casser les envois actuels. Conserver les secrets et le widget public actuels dans Cloudflare. keep_vars=true préserve les variables de tableau de bord non redéfinies, notamment TURNSTILE_SITE_KEY. Aucun secret n’est ajouté dans le code. Ne pas recréer la base ni rejouer sa migration initiale pour cette mise à jour.

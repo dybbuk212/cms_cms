@@ -1,0 +1,11 @@
+import {build} from 'esbuild';
+import fs from 'node:fs/promises';
+const bundled=await build({entryPoints:['src/preview.jsx'],bundle:true,write:false,format:'iife',minify:true,loader:{'.css':'empty','.webp':'dataurl','.png':'dataurl'},define:{'import.meta.env.VITE_UI_PREVIEW':'"true"','process.env.NODE_ENV':'"production"'}});
+const css=await fs.readFile('src/styles.css','utf8');
+const policies={};
+for(const lang of ['fr','ar'])for(const slug of ['mentions-legales','confidentialite','cookies'])policies[lang+'/'+slug]=await fs.readFile('public/'+(lang==='ar'?'ar/':'')+slug+'.html','utf8');
+const policyScript=`const policies=${JSON.stringify(policies).replace(/</g,'\\u003c')};document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const href=a.getAttribute('href')||'';const slug=href.replace('.html','');if(['mentions-legales','confidentialite','cookies'].includes(slug)){e.preventDefault();const lang=document.documentElement.lang.startsWith('ar')?'ar':'fr';const parsed=new DOMParser().parseFromString(policies[lang+'/'+slug],'text/html');const d=document.createElement('dialog');d.className='preview-legal';const b=document.createElement('button');b.textContent=lang==='ar'?'إغلاق ×':'Fermer ×';b.onclick=()=>d.close();d.append(b);d.insertAdjacentHTML('beforeend',parsed.querySelector('main').innerHTML);d.addEventListener('close',()=>{d.remove();a.focus();},{once:true});d.addEventListener('click',event=>{if(event.target===d)d.close();const link=event.target.closest('a');if(link&&link.getAttribute('href')==='index.html'){event.preventDefault();d.close();}});document.body.append(d);d.showModal();}});`;
+const html='<!doctype html><html lang="fr-MA" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Aperçu du menu — Dr Yassir Chaibi</title><style>'+css+'</style></head><body><div id="root"></div><script>'+bundled.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')+'</script><script>'+policyScript+'</script></body></html>';
+await fs.mkdir('preview',{recursive:true});
+await fs.writeFile('preview/site-preview.html',html);
+console.log('Standalone bilingual UI preview exported:',Buffer.byteLength(html),'bytes');

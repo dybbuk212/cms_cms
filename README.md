@@ -1,13 +1,13 @@
-# CMS Dr Chaibi — Cloudflare Workers + React
+# CMS Dr Chaibi v0.2 — menu interactif, Cloudflare Workers + React
 
-Cette archive **remplace la configuration Pages de la livraison précédente** pour fonctionner dans votre projet Workers Builds `cms-cms`. Elle contient le site FR/AR pré-rendu, le CMS, les API et le routage Worker. Node 22.12+ requis (Node 24 de vos journaux convient aussi).
+Cette archive met à jour votre Worker existant `cms-cms`, sans recréer de base ni modifier les règles d’authentification du CMS. Elle contient le site FR/AR pré-rendu, le CMS, les API et le routage Worker. Node 22.12+ requis (Node 24 de vos journaux convient aussi).
 
 ## Mise à jour du dépôt — À LIRE
 1. Sauvegarder vos réglages réels, notamment l’identifiant D1 et la clé publique Turnstile. Ne pas les remplacer par des marqueurs d’exemple. Conserver les secrets dans Cloudflare ; ne pas les ajouter à Git.
 2. Extraire le ZIP et remplacer les fichiers du dépôt avec ceux-ci, **à la racine**, sans dossier intermédiaire. Inclure `.github`, `.gitignore` et `.dev.vars.example`.
 3. Sur le Worker `cms-cms` : Build command = `npm run build` ; Deploy command = `npx wrangler deploy` ; branche = `main` ; root = racine du projet.
 4. Le nom `cms-cms` dans `wrangler.jsonc` correspond à votre dernier journal. Si le nom du Worker cible est différent, aligner ce champ sur le nom exact du Worker voulu. Le nom du dépôt GitHub peut être différent.
-5. Laisser les fonctions de collecte et d’envoi désactivées au premier déploiement. Le site public fonctionne sans base D1 ; le CMS reste fermé tant qu’il n’est pas configuré.
+5. Les valeurs confirmées dans la conversation sont conservées : BOOKING_ENABLED=true, LEGAL_READY=true, NOTIFICATIONS_ENABLED=false. Ces valeurs ne constituent pas une nouvelle certification juridique ; vérifier les conditions réelles d’ouverture. Les secrets Access et Turnstile restent dans Cloudflare.
 
 **Ne pas utiliser `wrangler pages deploy` avec cette version.** Le fichier `worker/index.js` est le point d’entrée réel : il gère les API, les articles publics, le sitemap et l’accès admin, puis sert les fichiers statiques avec le binding `ASSETS`.
 
@@ -36,20 +36,10 @@ Dans Workers Builds, le build est déjà exécuté : utiliser `npx wrangler depl
 - `/sitemap.xml` : sitemap dynamique, avec articles après validation.
 - Pages légales FR/AR préparatoires en noindex, à compléter avant activation.
 
-## D1 — ajout indispensable pour le CMS
-Le `wrangler.jsonc` principal ne contient **aucun faux database_id**, afin de permettre le premier déploiement public. Aucune base n’est créée automatiquement. Sans DB, les demandes et API métier ne fonctionnent pas.
+## D1 — base existante conservée
+Cette mise à jour utilise le binding `DB` vers `dermatologue-tanger-cms`, ID `d75dbd55-5942-4fac-a77d-54d4e19da042`, tel que communiqué. **Ne pas créer une autre base, supprimer les tables ou relancer la migration initiale.** Vous avez initialisé les tables via la console ; le suivi de migration CLI n’a pas nécessairement été initialisé. Le build et le déploiement ne lancent aucune migration et n’exécutent aucun effacement.
 
-Créer une base ou reprendre votre base existante :
-```sh
-npx wrangler d1 create cabinet
-```
-Copier la propriété `d1_databases` de `wrangler.d1.example.jsonc` dans `wrangler.jsonc`, en remplaçant le marqueur par le **vrai** ID renvoyé par Cloudflare. Le binding doit s’appeler exactement `DB`. Si vous aviez déjà une base et des données, réutiliser son vrai nom et son ID ; ne pas créer une autre base par erreur.
-
-Puis :
-```sh
-npm run db:remote
-```
-La migration crée les tables. Utiliser des bases séparées en staging et en production. Ne jamais importer de données réelles de patients dans GitHub. Le fichier d’exemple D1 n’est pas une configuration de déploiement autonome.
+Les fichiers SQL restent fournis à titre de référence et pour préparer de futurs environnements. Une future évolution de schéma devra utiliser une migration distincte après sauvegarde et revue. Cette livraison n’ajoute aucune colonne ni table.
 
 ## Access et permissions
 Créer une application Cloudflare Access couvrant `/admin`, `/admin/*` et `/api/admin/*` sur le domaine réellement utilisé, sans protéger tout le site patient. Les chemins doivent être couverts par l’audience attendue dans `CF_ACCESS_AUD`. Si plusieurs applications/audiences sont utilisées, adapter explicitement la validation côté serveur.
@@ -67,7 +57,7 @@ Le médecin crée un brouillon FR ou AR et le soumet. Le modérateur approuve, d
 Les deux langues d’un article sont indépendantes : pas de traduction automatique ni de fausses équivalences hreflang. Le texte est du texte simple échappé, sans HTML utilisateur exécuté.
 
 ## Rendez-vous et notifications
-Le formulaire réel, désactivé par défaut, demande le nom, le téléphone international, l’e-mail facultatif, la date/période souhaitées et l’accord WhatsApp facultatif. Aucun motif médical, diagnostic, photo ou message libre n’est demandé.
+Le formulaire réel, activé dans la configuration actuelle sous réserve des contrôles serveur et de Turnstile, demande le nom, le téléphone international, l’e-mail facultatif, la date/période souhaitées et l’accord WhatsApp facultatif. Aucun motif médical, diagnostic, photo ou message libre n’est demandé.
 
 Les demandes sont visibles au médecin et au secrétariat. Ils contactent le patient puis confirment, refusent ou annulent. **Ce n’est pas un agenda** : pas de disponibilité réelle ni de contrôle des chevauchements. Un horaire doit être convenu avec le patient et vérifié humainement.
 
@@ -82,7 +72,7 @@ Voir `CONFIGURATION.md` pour tous les noms. Les valeurs de `vars` dans `wrangler
 
 Créer un widget Turnstile autorisé sur le vrai nom d’hôte. Sa clé publique est une clé, pas la chaîne `false`. Configurer les trois secrets de sécurité nécessaires (clé privée Turnstile, salt privé, secrets Access) avant les tests réels.
 
-Interrupteurs : `LEGAL_READY=false`, `BOOKING_ENABLED=false`, `NOTIFICATIONS_ENABLED=false` au départ. Ne passer à true que lorsque les conditions et tests réels sont satisfaits. Le flag logiciel ne constitue jamais une validation juridique.
+État conservé : `LEGAL_READY=true`, `BOOKING_ENABLED=true`, `NOTIFICATIONS_ENABLED=false`. Vos confirmations précédentes sont reprises sans vérification juridique indépendante. Les notifications restent arrêtées. La clé publique Turnstile n’est pas écrasée par une chaîne vide : elle n’est pas redéfinie dans vars et keep_vars=true conserve les variables de tableau de bord non redéfinies. Les secrets restent gérés côté Cloudflare.
 
 ## Limites et recette obligatoire
 - Administration en français ; parcours public FR/AR.
@@ -95,4 +85,17 @@ Interrupteurs : `LEGAL_READY=false`, `BOOKING_ENABLED=false`, `NOTIFICATIONS_ENA
 - Inventorier les 19 URL des anciens sitemaps du rapport fourni avant remplacement de l’ancien site, puis préparer les redirections individuelles pertinentes. Aucun score SEO 100 ni classement n’est garanti.
 
 ## Contrôles effectués sur cette archive
-Build React/pré-rendu FR/AR, quinze tests ciblés et packaging Worker en mode `--dry-run` réussis. Aucun déploiement distant, aucune connexion Access réelle et aucun envoi e-mail ou WhatsApp réalisés. Voir `VALIDATION.md`.
+Build React/pré-rendu FR/AR, dix-huit tests ciblés et packaging Worker en mode `--dry-run` réussis. Aucun déploiement distant, aucune connexion Access réelle et aucun envoi e-mail ou WhatsApp réalisés. Voir `VALIDATION.md`.
+
+## Nouveautés de l’interface
+- Menu flottant, trois groupes, icônes SVG embarquées et rubrique active au défilement.
+- Recherche locale dans les rubriques, fenêtre accessible avec fermeture Échap.
+- Cloche d’informations publiques du cabinet (pas de données privées ni notifications patient exposées).
+- Avatar vers le même `/admin/`, sans changement du contrôle Access.
+- Sélecteur FR/AR et menu mobile, correction du débordement RTL lié au champ antispam invisible.
+- Turnstile : chargeur partagé pour éviter les doubles chargements et retraits de script lors des remontages React, état visible, code d’erreur et bouton de reprise. Aucun contournement du contrôle serveur.
+
+**Le succès du vrai challenge sur votre navigateur n’a pas été confirmé.** Les restrictions de domaine, la paire de clés, le navigateur/réseau et les ressources locales peuvent encore nécessiter une correction. Transmettre uniquement le code de diagnostic affiché après mise à jour, jamais un jeton ou une clé privée.
+
+## Aperçu HTML facultatif
+`npm run preview:html` écrit `preview/site-preview.html`, sans appel réel de rendez-vous ni challenge. Cet aperçu est distinct de la production. Les builds Vite/SSR de déploiement forcent explicitement le mode aperçu à false : ne pas déployer le fichier d’aperçu à la place du site.

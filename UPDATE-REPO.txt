@@ -1,10 +1,16 @@
-1. Extraire ce ZIP et copier son CONTENU à la racine du dépôt, pas le ZIP lui-même.
-2. Conserver vos vrais secrets dans Cloudflare. Aucun secret réel n’est fourni.
-3. Worker cible : cms-cms. Si le Worker cible porte un autre nom, modifier name dans wrangler.jsonc.
-4. Cloudflare Build command : npm run build
-5. Cloudflare Deploy command : npx wrangler deploy
-6. Ne pas utiliser wrangler pages deploy avec cette version.
-7. Le site public peut être déployé sans D1. Pour activer le CMS, ajouter DB avec votre vrai database_id, appliquer migrations/0001_initial.sql, configurer Access et les rôles.
-8. Turnstile : vraie clé publique dans TURNSTILE_SITE_KEY ; nouvelle clé privée dans le secret TURNSTILE_SECRET_KEY. Régénérer toute clé privée précédemment exposée.
-9. Collecte et envois désactivés par défaut jusqu’aux validations et tests réels. Lire README.md et CONFIGURATION.md.
-10. Commit puis relancer le build Cloudflare.
+MISE À JOUR v0.2 — même Worker, même base, mêmes secrets
+
+1. Sauvegarder le dépôt actuel ou créer un commit avant remplacement.
+2. Extraire le ZIP et remplacer les fichiers à la RACINE DU MÊME DÉPÔT connecté au Worker cms-cms. Ne pas charger le ZIP lui-même, ne pas créer un dossier intermédiaire.
+3. Conserver tous les secrets dans Cloudflare. Ne rien recopier dans GitHub : CF_ACCESS_AUD, CF_ACCESS_ISSUER, CMS_ROLES_JSON, TURNSTILE_SECRET_KEY, RATE_LIMIT_SALT et éventuels secrets d’envoi restent dans le Worker existant.
+4. Conserver la clé publique TURNSTILE_SITE_KEY dans Cloudflare. keep_vars=true est présent et aucune valeur vide n’écrase cette clé dans le fichier.
+5. D1 : binding DB vers dermatologue-tanger-cms déjà configuré avec l’ID fourni. AUCUNE MIGRATION à lancer pour cette mise à jour. Ne pas recréer ou supprimer les tables existantes.
+6. Cloudflare Build : npm run build
+7. Cloudflare Deploy : npx wrangler deploy
+8. Faire le commit GitHub et attendre le succès du déploiement. Le nom de Worker reste cms-cms.
+9. Tester /, /ar/, /api/config puis /admin/. Une reconnexion Access peut être demandée à expiration de session ; les rôles et règles ne sont pas changés par ce code.
+10. Tester le nouveau contrôle Turnstile avec des données fictives. Si le challenge échoue, noter son code visible et vérifier le domaine autorisé. La mise à jour ne peut pas réparer une paire de clés ou un navigateur mal configuré.
+
+Conservé : design, photos, illustrations, articles/demandes en D1, accès CMS et règles de rôle côté serveur, notifications désactivées. Nouveautés : menu interactif, recherche, langues, infos publiques, avatar admin, meilleure reprise et diagnostic Turnstile.
+
+Ne pas modifier SITE_URL ni connecter le domaine final pour cette mise à jour. La préparation SEO/domaine peut se faire après vérification du fonctionnement.
