@@ -38,3 +38,6 @@ Worker cms-cms et base dermatologue-tanger-cms existants. Le binding DB et son I
 
 ## Migration agenda obligatoire
 Lire UPDATE-REPO.txt : sauvegarder et exécuter seulement migrations/0002_agenda.sql une fois dans la console de la base existante AVANT déploiement. Ne pas utiliser migrations apply contre cette base initialisée manuellement et ne jamais rejouer 0001_initial.sql. Les anciens rendez-vous/demandes sont conservés.
+
+## v0.3.1 — détails de la demande
+Sur votre base où v0.3 est déjà appliquée, exécuter seulement 0003_appointment_details.sql, une seule fois, après sauvegarde et contrôle des colonnes. Ne pas rejouer 0002. Cette étape ne modifie aucun secret ni indicateur Cloudflare. Motif et message restent dans l’espace patient sécurisé du médecin et du secrétariat, jamais dans les notifications génériques.

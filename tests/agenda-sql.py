@@ -27,4 +27,6 @@ add('unblocked','confirmed','2026-12-03T09:00:00.000Z')
 db.execute("UPDATE appointments SET status='cancelled' WHERE id='confirmed'")
 add('released','confirmed','2026-12-03T08:00:00.000Z')
 assert db.execute("SELECT count(*) FROM appointments WHERE status='pending'").fetchone()[0]==3
+db.executescript((root/'migrations/0003_appointment_details.sql').read_text())
+assert db.execute("SELECT consultation_reason,patient_message FROM appointments WHERE id='existing'").fetchone()==('','')
 print('PASS: additive migration preserves existing data; pending requests coexist; insert/update/overlap/timezone conflicts blocked; absence blocked; deletion/cancellation release slots.')

@@ -1,3 +1,29 @@
+MISE À JOUR v0.3.1 — restauration du formulaire de la capture
+
+POUR VOTRE BASE : les trois triggers agenda_* et calendar_blocks ont déjà été créés, selon votre résultat console. NE PAS REJOUER 0002_agenda.sql.
+
+1. Sauvegarder D1 et votre dépôt.
+2. Dans D1 > dermatologue-tanger-cms > Console, vérifier :
+   SELECT name FROM pragma_table_info('appointments') WHERE name IN ('preferred_time','consultation_reason','patient_message');
+   Attendu avant cette mise à jour : preferred_time seulement. Si preferred_time manque, arrêter et diagnostiquer la mise à jour agenda précédente.
+3. Si consultation_reason et patient_message sont absents, exécuter UNE SEULE FOIS chacune des deux commandes de migrations/0003_appointment_details.sql :
+   ALTER TABLE appointments ADD COLUMN consultation_reason TEXT NOT NULL DEFAULT '';
+   ALTER TABLE appointments ADD COLUMN patient_message TEXT NOT NULL DEFAULT '';
+   Si une colonne existe déjà, ne pas rejouer la commande qui la crée ; appliquer seulement celle qui manque. Aucun effacement ni initialisation.
+4. La requête de vérification doit maintenant retourner les trois colonnes.
+5. Remplacer les fichiers à la RACINE DU MÊME DÉPÔT Git connecté à cms-cms, y compris .github. Commit.
+6. Build : npm run build ; Deploy : npx wrangler deploy. Conserver les secrets Cloudflare et le Turnstile maintenant fonctionnel.
+7. Ctrl+F5. Vérifier le formulaire FR/AR, les champs obligatoires, le motif, le message et leur lecture dans /admin/ > Demandes de rendez-vous. Tester avec des données fictives. Ne pas transmettre de renseignements médicaux sensibles dans les tests.
+
+L’e-mail est maintenant obligatoire sur le formulaire public, pas sur la saisie administrative téléphonique. Le téléphone marocain local est accepté et normalisé en +212. Les anciens dossiers restent inchangés et affichent « Non renseigné » pour le motif.
+Les demandes en attente ne réservent toujours pas le créneau. Les confirmations et absences bloquent les disponibilités. Les notifications restent désactivées et leur contenu générique n’inclut jamais motif/message.
+
+Le motif peut être une donnée de santé ; la politique préparatoire a été mise à jour. Faire valider le traitement, la conservation et les habilitations par le responsable du cabinet avant usage avec de vraies données.
+
+Le reste du guide ci-dessous concerne l’installation initiale v0.3 UNIQUEMENT pour un autre environnement où cette migration n’a pas encore été faite. Il n’est PAS à répéter sur votre base actuelle.
+
+---------------- HISTORIQUE / INSTALLATION AGENDA v0.3 ----------------
+
 MISE À JOUR v0.3 — agenda CMS + formulaire 3 étapes + menu légal + retour en haut
 
 IMPORTANT : contrairement à v0.2, cette version nécessite UNE mise à jour additive D1 AVANT le déploiement du code. Ne pas utiliser db:remote ou migrations apply sur la base initialisée manuellement : cela pourrait tenter de rejouer 0001_initial.sql.
@@ -28,7 +54,7 @@ FONCTIONNEMENT CHOISI
 - Absence : blocage d’un créneau ou journée. Impossible de bloquer par-dessus un rendez-vous confirmé ; traiter ce rendez-vous avant de bloquer.
 - Aucune synchronisation avec Google Calendar, Outlook ou autre outil externe. Toute saisie téléphonique doit être reportée dans le CMS.
 - Notifications e-mail/WhatsApp toujours désactivées. Aucun envoi automatique pour une saisie manuelle au cabinet.
-- Pas de collecte de symptôme ni de motif médical détaillé dans le nouveau formulaire. E-mail toujours facultatif.
+- Historique v0.3 : formulaire sans motif et e-mail facultatif. En v0.3.1 : motif requis, message facultatif et e-mail requis, voir instructions en tête de document.
 
 NE PAS : recréer D1, supprimer les tables, rejouer 0001_initial.sql ou toucher aux clés Turnstile maintenant fonctionnelles.
 

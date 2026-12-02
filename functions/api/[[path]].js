@@ -1,3 +1,4 @@
+import {reasons,normalizePhone} from '../../shared/appointment-fields.js';
 import {availability,assertFree,validateDay,validateInstant,toInstant,localParts,dayTimes} from '../_lib/agenda.js';
 import {json,fail,checkOrigin,readBody,text,requireText,authenticate,permit,audit} from '../_lib/security.js';
 import {enqueue,processJobs} from '../_lib/notifications.js';
@@ -27,9 +28,11 @@ export async function onRequest(context){
    await rateLimit(request,env);const d=await readBody(request);
    if(d.website)fail('Invalid request');
    const id=requireText(d.id,36);if(!uuid.test(id))fail('Invalid request ID');
-   const name=requireText(d.name,100),phone=requireText(d.phone,16),email=text(d.email,180),date=requireText(d.preferredDate,10);
+   const name=requireText(d.name,100),phone=normalizePhone(requireText(d.phone,28)),email=requireText(d.email,180),date=requireText(d.preferredDate,10);
    if(!/^\+[1-9]\d{7,14}$/.test(phone))fail('Téléphone au format international requis.');
-   if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))fail('E-mail invalide.');
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))fail('E-mail invalide.');
+   const reason=requireText(d.reason,30),message=d.message==null?'':d.message;
+   if(!reasons.some(r=>r[0]===reason)||typeof message!=='string'||message.length>1000)fail('Motif ou message invalide.');
    if(!['fr','ar'].includes(d.language)||!['morning','afternoon'].includes(d.preferredPeriod)||d.acknowledged!==true||typeof d.whatsappOptIn!=='boolean')fail('Invalid fields');
    const chosen=new Date(date+'T12:00:00Z');const today=new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Casablanca'});
    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||isNaN(chosen)||chosen.toISOString().slice(0,10)!==date||date<today||chosen.getTime()>Date.now()+90*86400000||chosen.getUTCDay()===0)fail('Date souhaitée invalide.');
@@ -45,7 +48,7 @@ export async function onRequest(context){
    const old=await env.DB.prepare('SELECT id FROM appointments WHERE id=?').bind(id).first();if(old)return json({ok:true,reference:id.slice(0,8)},200);
    await assertFree(env.DB,requestedStart);
    const now=stamp();await env.DB.batch([
-    env.DB.prepare('INSERT INTO appointments(id,name,phone,email,preferred_date,preferred_period,language,whatsapp_opt_in,consent_version,created_at,updated_at,preferred_time) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)').bind(id,name,phone,email,date,d.preferredPeriod,d.language,d.whatsappOptIn?1:0,'booking-notice-v1',now,now,preferredTime),
+    env.DB.prepare('INSERT INTO appointments(id,name,phone,email,preferred_date,preferred_period,language,whatsapp_opt_in,consent_version,created_at,updated_at,preferred_time,consultation_reason,patient_message) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)').bind(id,name,phone,email,date,d.preferredPeriod,d.language,d.whatsappOptIn?1:0,'booking-notice-v2',now,now,preferredTime,reason,message.trim()),
     ...['email','whatsapp'].map(channel=>env.DB.prepare('INSERT INTO notification_jobs(id,appointment_id,event,channel,created_at,updated_at) VALUES(?,?,?,?,?,?)').bind(crypto.randomUUID(),id,'created',channel,now,now))
    ]);
    context.waitUntil(processJobs(env));return json({ok:true,reference:id.slice(0,8),status:'pending'},201);
