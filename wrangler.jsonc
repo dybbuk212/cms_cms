@@ -3,19 +3,39 @@
   "name": "cms-cms",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "keep_vars": true,
+
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api", "/api/*", "/admin", "/admin/*", "/articles/*", "/ar/articles/*", "/sitemap.xml"]
+    "run_worker_first": [
+      "/api",
+      "/api/*",
+      "/admin",
+      "/admin/*",
+      "/articles/*",
+      "/ar/articles/*",
+      "/sitemap.xml"
+    ]
   },
-  // D1 omitted until your REAL database ID is known. See the D1 example file.
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dermatologue-tanger-cms",
+      "database_id": "d75dbd55-5942-4fac-a77d-54d4e19da042",
+      "migrations_dir": "migrations"
+    }
+  ],
+
   "vars": {
-    "SITE_URL": "https://dermatologue-tanger.com",
-    "BOOKING_ENABLED": "false",
-    "LEGAL_READY": "false",
-    "NOTIFICATIONS_ENABLED": "false",
-    "TURNSTILE_SITE_KEY": ""
+    "SITE_URL": "https://cms-cms.jkharchafi.workers.dev",
+    "BOOKING_ENABLED": "true",
+    "LEGAL_READY": "true",
+    "NOTIFICATIONS_ENABLED": "false"
   }
 }
