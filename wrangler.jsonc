@@ -27,6 +27,7 @@
   "vars": {
     "SITE_URL": "https://cms-cms.jkharchafi.workers.dev",
     "BOOKING_ENABLED": "true",
+    "AGENDA_ENABLED": "true",
     "LEGAL_READY": "true",
     "NOTIFICATIONS_ENABLED": "false"
   }

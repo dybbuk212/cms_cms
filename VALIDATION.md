@@ -1,11 +1,19 @@
-# Vérification v0.2
+# Vérification v0.3
 
-- 18 tests automatisés réussis : contrôles API et accès, routage Worker, partage du chargeur Turnstile et diagnostics traduits.
-- Build React et pré-rendu FR/AR réussis ; le mode aperçu est désactivé explicitement dans les builds de production.
-- Packaging Worker avec `wrangler deploy --dry-run` réussi et binding DB attendu identifié. Aucun déploiement distant effectué par l’assistant.
-- Aperçu HTML testé avec Chromium : recherche, fermeture Échap, informations, bascule FR/AR, menu mobile RTL, liens légaux et formulaire simulé. Aucune erreur JavaScript détectée dans ce parcours d’aperçu.
-- Aucune migration ajoutée, aucun changement de schéma, aucune suppression de données ou modification distante de secrets.
+Réalisé localement, sans modification distante :
+- Build React et pré-rendu FR/AR, six pages légales avec menu partagé.
+- 25 tests Node : accès, rôles, routage, Turnstile, horaires, dimanche fermé, samedi, fuseau Casablanca/Ramadan, exclusion des créneaux occupés, aucune donnée patient dans les disponibilités publiques.
+- Intégration API + SQLite réel en mémoire : demande enregistrée avec heure souhaitée, coexistence des demandes en attente, idempotence, rejet Turnstile, exclusion après confirmation, conflit HTTP 409, libération après annulation.
+- Test SQL en mémoire : migration additive conserve les demandes existantes ; triggers insert/update, chevauchement partiel, fuseaux équivalents, rendez-vous adjacent, absence, annulation et déblocage.
+- Chromium avec API et Turnstile simulés : formulaire 3 étapes et envoi de l’heure, conservation du nom/téléphone, retour en haut, menus/recherche sur les six pages légales, arabe RTL mobile sans débordement, onglet agenda du CMS. Aucune erreur JavaScript sur ce parcours. Ces simulations ne constituent pas un test de Turnstile distant ni d’une vraie session Access.
+- Wrangler deploy --dry-run réussi avec le binding D1 existant et AGENDA_ENABLED=true. Aucun déploiement distant effectué.
 
-À tester après déploiement : session Access réelle existante, récupération des demandes/articles existants, contrôle Turnstile réel sur le domaine autorisé et enregistrement d’une demande fictive. La réussite de Turnstile ne peut pas être garantie par le build ni par un aperçu HTML local.
+À faire avant/après installation :
+1. Sauvegarde puis mise à jour D1 unique avec 0002_agenda.sql, sans réinitialisation.
+2. Déployer sur le même Worker, vérifier les demandes et articles existants.
+3. Tester les identités réelles médecin et secrétaire ; le modérateur doit rester exclu de l’agenda.
+4. Importer manuellement les rendez-vous déjà pris ailleurs et saisir les absences avant d’annoncer les disponibilités.
+5. En production avec données fictives : créer une demande, confirmer dans l’agenda, constater la disparition publique du créneau, annuler et constater sa réapparition, tester un blocage et sa suppression.
+6. Vérifier les six pages légales FR/AR et Retour en haut après Ctrl+F5.
 
-E-mails/WhatsApp restent désactivés. Aucune nouvelle validation médicale, légale ou de performance SEO n’est prétendue. Les pages légales préparatoires et contenus démonstratifs restent à finaliser selon les pratiques réelles du cabinet.
+Notifications restent désactivées. Pas d’audit SEO ou de changement de domaine dans cette version. Pas de nouvelle certification légale ni de validation médicale revendiquée.

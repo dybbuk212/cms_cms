@@ -15,5 +15,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: npm run test:integration
+      - run: python3 tests/agenda-sql.py
       - run: npm run build
       - run: npm run check:worker

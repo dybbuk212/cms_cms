@@ -1,101 +1,51 @@
-# CMS Dr Chaibi v0.2 — menu interactif, Cloudflare Workers + React
+# CMS Dr Chaibi v0.3 — agenda réel du cabinet
 
-Cette archive met à jour votre Worker existant `cms-cms`, sans recréer de base ni modifier les règles d’authentification du CMS. Elle contient le site FR/AR pré-rendu, le CMS, les API et le routage Worker. Node 22.12+ requis (Node 24 de vos journaux convient aussi).
+React + Cloudflare Workers, français `/`, arabe RTL `/ar/`, espace sécurisé `/admin/`. Mise à jour du même Worker `cms-cms` et de la même base D1. Node 22.12+ requis.
 
-## Mise à jour du dépôt — À LIRE
-1. Sauvegarder vos réglages réels, notamment l’identifiant D1 et la clé publique Turnstile. Ne pas les remplacer par des marqueurs d’exemple. Conserver les secrets dans Cloudflare ; ne pas les ajouter à Git.
-2. Extraire le ZIP et remplacer les fichiers du dépôt avec ceux-ci, **à la racine**, sans dossier intermédiaire. Inclure `.github`, `.gitignore` et `.dev.vars.example`.
-3. Sur le Worker `cms-cms` : Build command = `npm run build` ; Deploy command = `npx wrangler deploy` ; branche = `main` ; root = racine du projet.
-4. Le nom `cms-cms` dans `wrangler.jsonc` correspond à votre dernier journal. Si le nom du Worker cible est différent, aligner ce champ sur le nom exact du Worker voulu. Le nom du dépôt GitHub peut être différent.
-5. Les valeurs confirmées dans la conversation sont conservées : BOOKING_ENABLED=true, LEGAL_READY=true, NOTIFICATIONS_ENABLED=false. Ces valeurs ne constituent pas une nouvelle certification juridique ; vérifier les conditions réelles d’ouverture. Les secrets Access et Turnstile restent dans Cloudflare.
+## Installation sur la base existante : lire UPDATE-REPO.txt
+**Avant de déployer, sauvegarder D1 et exécuter uniquement `migrations/0002_agenda.sql`, une seule fois, dans la console D1. Ne pas rejouer la migration initiale, ni lancer `db:remote` sur la base initialisée manuellement.** Cette livraison ajoute `preferred_time`, la table des absences et les contrôles de conflit. Elle ne supprime pas les données existantes. Le déploiement ne lance aucune migration.
 
-**Ne pas utiliser `wrangler pages deploy` avec cette version.** Le fichier `worker/index.js` est le point d’entrée réel : il gère les API, les articles publics, le sitemap et l’accès admin, puis sert les fichiers statiques avec le binding `ASSETS`.
+Remplacer les fichiers à la racine du même dépôt, y compris `.github`. Cloudflare Builds : `npm run build`, puis `npx wrangler deploy`. Ne pas utiliser Cloudflare Pages. Conserver tous les secrets dans Cloudflare et les protections Access existantes ; ne pas les copier dans Git.
 
-## Commandes
+## Changements v0.3
+- Formulaire FR/AR en 3 étapes : informations, date/heure, consentement et vérification Turnstile.
+- Disponibilités lues depuis D1, sans faux créneaux : horaires d’ouverture moins rendez-vous confirmés et absences enregistrées.
+- `/admin/` > **Agenda**, disponible au médecin et au secrétariat : vue quotidienne, saisie des rendez-vous pris par téléphone, annulation, blocage d’un créneau ou d’une journée et suppression d’un blocage.
+- Confirmation d’une demande par sélection d’un créneau disponible, sans saisie ISO manuelle.
+- Créneaux fixes de 20 minutes, fuseau `Africa/Casablanca`. Les demandes en attente ne bloquent pas. La base refuse les chevauchements lors d’une confirmation, y compris deux confirmations concurrentes.
+- Annuler un rendez-vous confirmé libère sa place. Un blocage ne peut pas recouvrir un rendez-vous confirmé.
+- Bouton Retour en haut corrigé : cible hors du header sticky + défilement explicite.
+- Même menu interactif sur les trois pages légales, en français et en arabe. Les liens renvoient aux bonnes sections de l’accueil ; recherche, informations, accès professionnel, langue et menu mobile sont conservés.
+- Aucun changement de domaine/SEO dans cette livraison.
+
+## Important : fiabilité de l’agenda
+Le CMS n’est pas synchronisé avec un outil externe. Avant d’ouvrir les demandes, saisir tous les rendez-vous déjà convenus ailleurs et les absences. Les confirmations déjà enregistrées dans D1 sont prises en compte avec une durée de 20 minutes. Les anciennes demandes gardent leur période sans heure ; le personnel choisit une heure lors de la confirmation.
+
+Une heure disponible n’est pas une réservation : les demandes en attente ne bloquent pas, conformément au fonctionnement choisi. Le cabinet doit contacter le patient puis confirmer. Aucun rendez-vous n’est confirmé par un simple accusé d’enregistrement.
+
+Horaires : lundi–vendredi 09h–12h / 13h–17h ; samedi 10h–13h30 ; dimanche fermé. Dernier créneau complet du samedi : 13h00–13h20. Horizon 90 jours, heures passées exclues. Pas de durées variables, de multi-praticien, de récurrences d’absences ni d’intégration agenda externe dans cette version. Absences par journée ou créneau.
+
+## Connexions conservées
+Worker `cms-cms`, binding `DB` vers `dermatologue-tanger-cms`, identifiant D1 déjà configuré. `SITE_URL=https://cms-cms.jkharchafi.workers.dev`. `BOOKING_ENABLED=true`, `AGENDA_ENABLED=true`, `LEGAL_READY=true`, `NOTIFICATIONS_ENABLED=false`. Les indicateurs de validation reprennent vos réglages et ne constituent pas une certification juridique.
+
+`keep_vars=true` préserve les variables non redéfinies, notamment la clé publique Turnstile. La clé privée et les secrets Access/rôles restent dans Cloudflare. Ne pas toucher au widget maintenant fonctionnel. Le build désactive explicitement le mode aperçu ; aucune validation Turnstile n’est contournée en production.
+
+## Commandes locales
 ```sh
 npm ci
 npm test
+npm run test:integration
+python3 tests/agenda-sql.py
 npm run build
 npm run check:worker
 npm run preview
 ```
-`npm run dev` démarre Vite pour travailler sur le site public, pas les API. `npm run preview` démarre le Worker local après le build.
+`test:integration` utilise le SQLite en mémoire de Node 22+, sans accès distant. `npm run dev` sert uniquement le frontend Vite ; `npm run preview` lance le Worker local après build. Pour une base locale neuve seulement, appliquer les migrations locales. Ne jamais confondre base locale de test et production.
 
-Pour déployer depuis un poste connecté à Cloudflare :
-```sh
-npx wrangler login
-npm run deploy:full
-```
-Dans Workers Builds, le build est déjà exécuté : utiliser `npx wrangler deploy` comme commande de déploiement, sans reconstruire deux fois.
+L’export HTML hors ligne reste un aperçu d’interface, pas un agenda : il ne propose pas de fausses disponibilités. Tester l’agenda sur le Worker local configuré ou sur le site déployé.
 
-## Ce qui est disponible
-- `/` : français ; `/ar/` : arabe RTL, même design.
-- `/admin/` : espace professionnel sécurisé par JWT Cloudflare Access, refusé sans configuration valide.
-- API `/api/*` exécutées par le Worker ; ce ne sont pas de simples fichiers statiques.
-- `/articles/slug` et `/ar/articles/slug` : articles publiés rendus côté serveur.
-- `/sitemap.xml` : sitemap dynamique, avec articles après validation.
-- Pages légales FR/AR préparatoires en noindex, à compléter avant activation.
+## Accès et rôles
+Protéger `/admin`, `/admin/*` et `/api/admin/*` dans Cloudflare Access, sans protéger le site public. Le serveur valide JWT signé RS256, issuer, audience et rôle `doctor`, `secretary` ou `moderator`. Le modérateur n’accède pas aux données patients ni à l’agenda. Le médecin crée les articles puis le modérateur les publie après revue. Aucun contournement d’identité n’est livré.
 
-## D1 — base existante conservée
-Cette mise à jour utilise le binding `DB` vers `dermatologue-tanger-cms`, ID `d75dbd55-5942-4fac-a77d-54d4e19da042`, tel que communiqué. **Ne pas créer une autre base, supprimer les tables ou relancer la migration initiale.** Vous avez initialisé les tables via la console ; le suivi de migration CLI n’a pas nécessairement été initialisé. Le build et le déploiement ne lancent aucune migration et n’exécutent aucun effacement.
-
-Les fichiers SQL restent fournis à titre de référence et pour préparer de futurs environnements. Une future évolution de schéma devra utiliser une migration distincte après sauvegarde et revue. Cette livraison n’ajoute aucune colonne ni table.
-
-## Access et permissions
-Créer une application Cloudflare Access couvrant `/admin`, `/admin/*` et `/api/admin/*` sur le domaine réellement utilisé, sans protéger tout le site patient. Les chemins doivent être couverts par l’audience attendue dans `CF_ACCESS_AUD`. Si plusieurs applications/audiences sont utilisées, adapter explicitement la validation côté serveur.
-
-Configurer :
-- `CF_ACCESS_ISSUER` : issuer HTTPS de l’équipe, `https://VOTRE-EQUIPE.cloudflareaccess.com`.
-- `CF_ACCESS_AUD` : audience réelle de cette application Access.
-- `CMS_ROLES_JSON` : JSON e-mail en minuscules → `doctor`, `secretary` ou `moderator`.
-
-Un rôle par compte. Le backend vérifie la signature RS256 du JWT, l’issuer, l’audience et le rôle ; il ne se fie pas au seul en-tête d’e-mail. Les accès restent fermés sans JWT valable, même si un chemin a été oublié dans Access. Protéger les noms de domaine de prévisualisation aussi, et mettre en place une authentification renforcée appropriée. Aucun compte de test ni contournement d’authentification n’est livré.
-
-## Articles
-Le médecin crée un brouillon FR ou AR et le soumet. Le modérateur approuve, demande des corrections ou retire un article publié. Le médecin corrige puis soumet de nouveau. Le modérateur ne voit pas les demandes des patients et ne réécrit pas directement les articles.
-
-Les deux langues d’un article sont indépendantes : pas de traduction automatique ni de fausses équivalences hreflang. Le texte est du texte simple échappé, sans HTML utilisateur exécuté.
-
-## Rendez-vous et notifications
-Le formulaire réel, activé dans la configuration actuelle sous réserve des contrôles serveur et de Turnstile, demande le nom, le téléphone international, l’e-mail facultatif, la date/période souhaitées et l’accord WhatsApp facultatif. Aucun motif médical, diagnostic, photo ou message libre n’est demandé.
-
-Les demandes sont visibles au médecin et au secrétariat. Ils contactent le patient puis confirment, refusent ou annulent. **Ce n’est pas un agenda** : pas de disponibilité réelle ni de contrôle des chevauchements. Un horaire doit être convenu avec le patient et vérifié humainement.
-
-E-mails via Resend au médecin ET au secrétariat, sans détails personnels : ils renvoient vers l’espace sécurisé. WhatsApp via Meta au PATIENT uniquement sur accord explicite ; aucun envoi automatique WhatsApp aux professionnels dans cette version. Les modèles sont génériques et ne doivent jamais annoncer une confirmation d’horaire.
-
-Les envois sont tentés automatiquement après l’événement via `waitUntil`. En cas d’échec, reprise manuelle depuis le tableau, dans la limite de trois tentatives. Pas de cron de reprise, webhook de livraison ni preuve de lecture. `sent` signifie accepté par le fournisseur. Un envoi interrompu en état `processing` nécessite une investigation ; une reprise aveugle peut créer un doublon. Le retrait de l’accord WhatsApp est accessible au médecin et au secrétariat ; un envoi déjà en cours peut ne plus pouvoir être arrêté.
-
-## Variables, Turnstile et activation
-Voir `CONFIGURATION.md` pour tous les noms. Les valeurs de `vars` dans `wrangler.jsonc` sont à mettre à jour dans le dépôt ; ne pas supposer qu’une valeur contradictoire du tableau de bord sera conservée au déploiement. Les secrets sont à configurer dans Cloudflare, pas dans ce fichier.
-
-`SITE_URL` doit correspondre à l’origine exacte utilisée pour les tests d’envoi, sans slash final. Le serveur refuse les envois d’une autre origine. Fournir aussi cette valeur au build pour les canonical/hreflang. Pour le domaine final : `https://dermatologue-tanger.com`. Ne pas basculer le domaine avant le plan de migration SEO.
-
-Créer un widget Turnstile autorisé sur le vrai nom d’hôte. Sa clé publique est une clé, pas la chaîne `false`. Configurer les trois secrets de sécurité nécessaires (clé privée Turnstile, salt privé, secrets Access) avant les tests réels.
-
-État conservé : `LEGAL_READY=true`, `BOOKING_ENABLED=true`, `NOTIFICATIONS_ENABLED=false`. Vos confirmations précédentes sont reprises sans vérification juridique indépendante. Les notifications restent arrêtées. La clé publique Turnstile n’est pas écrasée par une chaîne vide : elle n’est pas redéfinie dans vars et keep_vars=true conserve les variables de tableau de bord non redéfinies. Les secrets restent gérés côté Cloudflare.
-
-## Limites et recette obligatoire
-- Administration en français ; parcours public FR/AR.
-- Interface limitée aux 200 demandes/articles et 100 notifications/événements récents ; pas de recherche ou pagination avancée.
-- Pas de données de santé détaillées, dossier médical, téléconsultation ou prise en charge des urgences.
-- Pas de purge automatique des demandes, ni sauvegardes configurées. Faire approuver une politique de conservation, un nettoyage régulier, une procédure de suppression et des tests de restauration. `scripts/retention.sql` est une aide, pas une politique approuvée.
-- Compléter l’identité juridique, l’e-mail de confidentialité, les références professionnelles, les prestataires, les lieux de traitement/transferts et les formalités applicables au Maroc, notamment CNDP. Faire relire les deux langues et confirmer le nom arabe.
-- Test staging : refus utilisateur non habilité ; séparation médecin/secrétariat/modérateur ; tout le circuit article ; demande sans et avec accord WhatsApp ; modifications concurrentes ; anti-spam ; reprise d’erreur ; retrait d’accord ; confirmation d’un horaire Casablanca.
-- Vérifier réellement les réceptions d’e-mails/WhatsApp avec vos comptes avant ouverture. Aucun compte externe ni modèle approuvé n’est inclus.
-- Inventorier les 19 URL des anciens sitemaps du rapport fourni avant remplacement de l’ancien site, puis préparer les redirections individuelles pertinentes. Aucun score SEO 100 ni classement n’est garanti.
-
-## Contrôles effectués sur cette archive
-Build React/pré-rendu FR/AR, dix-huit tests ciblés et packaging Worker en mode `--dry-run` réussis. Aucun déploiement distant, aucune connexion Access réelle et aucun envoi e-mail ou WhatsApp réalisés. Voir `VALIDATION.md`.
-
-## Nouveautés de l’interface
-- Menu flottant, trois groupes, icônes SVG embarquées et rubrique active au défilement.
-- Recherche locale dans les rubriques, fenêtre accessible avec fermeture Échap.
-- Cloche d’informations publiques du cabinet (pas de données privées ni notifications patient exposées).
-- Avatar vers le même `/admin/`, sans changement du contrôle Access.
-- Sélecteur FR/AR et menu mobile, correction du débordement RTL lié au champ antispam invisible.
-- Turnstile : chargeur partagé pour éviter les doubles chargements et retraits de script lors des remontages React, état visible, code d’erreur et bouton de reprise. Aucun contournement du contrôle serveur.
-
-**Le succès du vrai challenge sur votre navigateur n’a pas été confirmé.** Les restrictions de domaine, la paire de clés, le navigateur/réseau et les ressources locales peuvent encore nécessiter une correction. Transmettre uniquement le code de diagnostic affiché après mise à jour, jamais un jeton ou une clé privée.
-
-## Aperçu HTML facultatif
-`npm run preview:html` écrit `preview/site-preview.html`, sans appel réel de rendez-vous ni challenge. Cet aperçu est distinct de la production. Les builds Vite/SSR de déploiement forcent explicitement le mode aperçu à false : ne pas déployer le fichier d’aperçu à la place du site.
+## Limites et validation
+Notifications toujours désactivées ; les envois prestataires et les sessions Access réelles ne sont pas testés par le build. Pas de purge automatique ni de sauvegarde programmée : prévoir les procédures du cabinet. Les contenus légaux préparatoires restent à finaliser avec le responsable. Les tests locaux ne prouvent pas l’état de la configuration distante : suivre la recette dans `UPDATE-REPO.txt` après déploiement.

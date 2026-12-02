@@ -1,16 +1,39 @@
-MISE À JOUR v0.2 — même Worker, même base, mêmes secrets
+MISE À JOUR v0.3 — agenda CMS + formulaire 3 étapes + menu légal + retour en haut
 
-1. Sauvegarder le dépôt actuel ou créer un commit avant remplacement.
-2. Extraire le ZIP et remplacer les fichiers à la RACINE DU MÊME DÉPÔT connecté au Worker cms-cms. Ne pas charger le ZIP lui-même, ne pas créer un dossier intermédiaire.
-3. Conserver tous les secrets dans Cloudflare. Ne rien recopier dans GitHub : CF_ACCESS_AUD, CF_ACCESS_ISSUER, CMS_ROLES_JSON, TURNSTILE_SECRET_KEY, RATE_LIMIT_SALT et éventuels secrets d’envoi restent dans le Worker existant.
-4. Conserver la clé publique TURNSTILE_SITE_KEY dans Cloudflare. keep_vars=true est présent et aucune valeur vide n’écrase cette clé dans le fichier.
-5. D1 : binding DB vers dermatologue-tanger-cms déjà configuré avec l’ID fourni. AUCUNE MIGRATION à lancer pour cette mise à jour. Ne pas recréer ou supprimer les tables existantes.
-6. Cloudflare Build : npm run build
-7. Cloudflare Deploy : npx wrangler deploy
-8. Faire le commit GitHub et attendre le succès du déploiement. Le nom de Worker reste cms-cms.
-9. Tester /, /ar/, /api/config puis /admin/. Une reconnexion Access peut être demandée à expiration de session ; les rôles et règles ne sont pas changés par ce code.
-10. Tester le nouveau contrôle Turnstile avec des données fictives. Si le challenge échoue, noter son code visible et vérifier le domaine autorisé. La mise à jour ne peut pas réparer une paire de clés ou un navigateur mal configuré.
+IMPORTANT : contrairement à v0.2, cette version nécessite UNE mise à jour additive D1 AVANT le déploiement du code. Ne pas utiliser db:remote ou migrations apply sur la base initialisée manuellement : cela pourrait tenter de rejouer 0001_initial.sql.
 
-Conservé : design, photos, illustrations, articles/demandes en D1, accès CMS et règles de rôle côté serveur, notifications désactivées. Nouveautés : menu interactif, recherche, langues, infos publiques, avatar admin, meilleure reprise et diagnostic Turnstile.
+1. Sauvegarder le dépôt actuel et exporter/sauvegarder D1 avant intervention.
+2. Cloudflare > Storage & databases > D1 > dermatologue-tanger-cms > Console.
+3. Vérifier : PRAGMA table_info(appointments);
+   Si preferred_time n’existe pas et calendar_blocks n’existe pas, exécuter UNIQUEMENT le contenu de migrations/0002_agenda.sql, UNE SEULE FOIS. Le fichier séparé mise-a-jour-agenda-v0.3-D1.sql contient exactement le même SQL.
+   Si la colonne existe déjà, ne pas rejouer le SQL : vérifier si la mise à jour a déjà été faite. En cas d’état partiel, demander un diagnostic plutôt que supprimer des tables.
+4. Vérifier dans la console :
+   PRAGMA table_info(appointments);
+   SELECT name,type FROM sqlite_master WHERE name LIKE 'agenda_%' OR name='calendar_blocks';
+   Attendus : colonne preferred_time, table calendar_blocks, 3 triggers agenda_*.
+   Les demandes et articles existants sont conservés. Les anciennes demandes n’ont pas d’heure souhaitée ; sélectionner une heure lors de leur confirmation.
+5. Extraire le ZIP et remplacer les fichiers à la RACINE DU MÊME DÉPÔT Git connecté au Worker cms-cms. Inclure les fichiers cachés, notamment .github. Ne pas charger le ZIP lui-même ni créer un sous-dossier.
+6. Conserver les secrets Cloudflare et les règles Access actuels. keep_vars=true conserve les variables non redéfinies ; TURNSTILE_SITE_KEY n’est pas écrasée. Worker, D1 et SITE_URL restent ceux du site workers.dev actuellement utilisé. Aucun changement de domaine/SEO dans cette livraison.
+7. Cloudflare Build = npm run build ; Deploy = npx wrangler deploy.
+8. Commit puis attendre la fin du déploiement. Recharger le site avec Ctrl+F5.
+9. Ouvrir /admin/ > Agenda (médecin et secrétaire). Avant d’annoncer des disponibilités fiables : enregistrer tous les rendez-vous déjà convenus par téléphone ou dans un autre outil et les absences. Les rendez-vous déjà confirmés dans la D1 sont pris en compte automatiquement, avec une durée de 20 minutes.
+10. Tester : formulaire 3 étapes, confirmation d’une demande depuis le CMS, disparition du créneau public confirmé, annulation qui libère le créneau, blocage/déblocage d’une absence, liens du menu des pages légales FR/AR, Retour en haut.
 
-Ne pas modifier SITE_URL ni connecter le domaine final pour cette mise à jour. La préparation SEO/domaine peut se faire après vérification du fonctionnement.
+FONCTIONNEMENT CHOISI
+- 20 minutes par créneau, heure Africa/Casablanca (décalage saisonnier géré).
+- Lundi–vendredi : 09h–12h / 13h–17h ; samedi : 10h–13h30 ; dimanche fermé.
+- Samedi : dernier créneau complet à 13h00, fin à 13h20. Pas de créneau 13h20 qui dépasserait la fermeture.
+- Horizon public : 90 jours maximum ; heures passées retirées.
+- Une demande en attente NE bloque PAS un créneau. Plusieurs patients peuvent demander la même heure. Seule une confirmation humaine le réserve ; les confirmations concurrentes sont contrôlées côté base.
+- Absence : blocage d’un créneau ou journée. Impossible de bloquer par-dessus un rendez-vous confirmé ; traiter ce rendez-vous avant de bloquer.
+- Aucune synchronisation avec Google Calendar, Outlook ou autre outil externe. Toute saisie téléphonique doit être reportée dans le CMS.
+- Notifications e-mail/WhatsApp toujours désactivées. Aucun envoi automatique pour une saisie manuelle au cabinet.
+- Pas de collecte de symptôme ni de motif médical détaillé dans le nouveau formulaire. E-mail toujours facultatif.
+
+NE PAS : recréer D1, supprimer les tables, rejouer 0001_initial.sql ou toucher aux clés Turnstile maintenant fonctionnelles.
+
+Tests locaux réussis, pas de migration ni de déploiement distant effectué par l’assistant. Vérification de production nécessaire après installation.
+
+Alternative à la console, depuis un poste déjà authentifié Cloudflare, après sauvegarde et vérification que la mise à jour n’a pas déjà été exécutée :
+  npx wrangler d1 execute DB --remote --file=migrations/0002_agenda.sql
+Cette commande exécute seulement ce fichier. Ne pas utiliser migrations apply ni db:remote pour la base existante.
