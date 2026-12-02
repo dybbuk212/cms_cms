@@ -26,6 +26,6 @@ for(const lang of ['fr','ar']){
 await fs.mkdir('dist/admin',{recursive:true});await fs.rename('dist/admin.html','dist/admin/index.html');await fs.rm('dist/ar.html');
 // Prevent Pages' default SPA fallback returning the homepage for deleted URLs.
 await fs.writeFile('dist/404.html','<!doctype html><html lang="fr"><meta charset="utf-8"><title>Page introuvable</title><h1>Page introuvable / الصفحة غير موجودة</h1><a href="/">Accueil / الرئيسية</a></html>');
-await fs.writeFile('dist/_routes.json',JSON.stringify({version:1,include:['/api/*','/admin','/admin/*','/articles/*','/ar/articles/*','/sitemap.xml'],exclude:[]}));
+// Worker routing lives in worker/index.js and wrangler.jsonc.
 await fs.writeFile('dist/robots.txt',`User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: ${domain}/sitemap.xml\n`);
 console.log('Bilingual pages prerendered. Booking and notifications remain disabled until configured.');

@@ -1,0 +1,10 @@
+1. Extraire ce ZIP et copier son CONTENU à la racine du dépôt, pas le ZIP lui-même.
+2. Conserver vos vrais secrets dans Cloudflare. Aucun secret réel n’est fourni.
+3. Worker cible : cms-cms. Si le Worker cible porte un autre nom, modifier name dans wrangler.jsonc.
+4. Cloudflare Build command : npm run build
+5. Cloudflare Deploy command : npx wrangler deploy
+6. Ne pas utiliser wrangler pages deploy avec cette version.
+7. Le site public peut être déployé sans D1. Pour activer le CMS, ajouter DB avec votre vrai database_id, appliquer migrations/0001_initial.sql, configurer Access et les rôles.
+8. Turnstile : vraie clé publique dans TURNSTILE_SITE_KEY ; nouvelle clé privée dans le secret TURNSTILE_SECRET_KEY. Régénérer toute clé privée précédemment exposée.
+9. Collecte et envois désactivés par défaut jusqu’aux validations et tests réels. Lire README.md et CONFIGURATION.md.
+10. Commit puis relancer le build Cloudflare.

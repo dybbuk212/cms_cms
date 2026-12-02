@@ -1,0 +1,10 @@
+// Merge this property into wrangler.jsonc AFTER replacing the ID.
+// Reference only, not a standalone deployment configuration.
+{
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "cabinet",
+    "database_id": "REPLACE_WITH_YOUR_REAL_D1_DATABASE_ID",
+    "migrations_dir": "migrations"
+  }]
+}

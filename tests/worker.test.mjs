@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import worker from '../worker/index.js';
+const env={SITE_URL:'https://dermatologue-tanger.com',ASSETS:{fetch:async()=>new Response('STATIC')}};
+const ctx={waitUntil(){}};
+test('Worker serves public assets',async()=>{const r=await worker.fetch(new Request(env.SITE_URL+'/'),env,ctx);assert.equal(await r.text(),'STATIC');});
+test('Admin HTML is intercepted, never served as a public static file',async()=>{const r=await worker.fetch(new Request(env.SITE_URL+'/admin/'),env,ctx);assert.equal(r.status,503);assert.match(r.headers.get('X-Robots-Tag'),/noindex/);});
+test('Public config stays disabled without D1 even if flags set true',async()=>{const r=await worker.fetch(new Request(env.SITE_URL+'/api/config'),{...env,LEGAL_READY:'true',BOOKING_ENABLED:'true'},ctx);assert.equal((await r.json()).bookingEnabled,false);});
+test('Sitemap works before D1 is configured',async()=>{const r=await worker.fetch(new Request(env.SITE_URL+'/sitemap.xml'),env,ctx);assert.equal(r.status,200);assert.match(await r.text(),/\/ar\//);});
+test('Missing article is a 404, not homepage fallback',async()=>{const r=await worker.fetch(new Request(env.SITE_URL+'/articles/missing'),env,ctx);assert.equal(r.status,404);});

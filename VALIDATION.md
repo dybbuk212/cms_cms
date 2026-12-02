@@ -1,13 +1,10 @@
-# Vérifications et réserves
+# Vérifications de la version Workers
 
-Vérifications exécutées le 2 décembre 2026 :
-- `npm test` : 10 tests réussis (configuration fermée, origine, accès non signé, séparation de rôles, échappement, taille et JSON).
-- `npm run build` : build Vite et pré-rendu FR/AR réussis.
-- `wrangler pages functions build` : compilation réussie avec Wrangler 4.170.0 et Node 22.
-- Migration D1 locale appliquée sans erreur.
-- Test HTTP via Wrangler : / et /ar/ en 200 ; /api/config désactivé ; admin/API refusés sans configuration Access ; /sitemap.xml en 200 ; URL inexistante en 404 ; liste des articles vide avant validation.
-- `npm audit` : zéro vulnérabilité signalée au moment du contrôle. Le paquet ws est surchargé en version corrigée ; refaire les tests lors des mises à jour.
+- npm ci exécuté depuis le lockfile : installation réussie ; zéro vulnérabilité signalée par npm à la vérification.
+- Quinze tests ciblés réussis : configuration fermée, origine, identité non signée, rôles, échappement HTML, taille de requête et JSON invalide.
+- Build React et pré-rendu français/arabe réussis.
+- `wrangler deploy --dry-run` avec Node 22 : bundle Worker et assets valides, pas d’erreur de point d’entrée. Ce contrôle ne contacte pas le compte cible et ne prouve pas ses autorisations.
+- Aucun déploiement distant ni envoi réel effectué. La base D1 et les identifiants réels doivent être fournis par le propriétaire.
+- Recette complète Access, rôles réels, D1 distant, Turnstile sur le vrai domaine, modèles WhatsApp et réceptions e-mail/WhatsApp : à réaliser avant activation.
 
-Non exécutés : connexion réelle Cloudflare Access et politiques par comptes réels, parcours complet avec D1 distant, réception d’e-mail, WhatsApp Business Platform, validation Turnstile sur le domaine réel, audit de sécurité indépendant et contrôle juridique. Aucune donnée réelle de patient utilisée. Aucun compte externe créé, aucune clé obtenue, aucune notification envoyée.
-
-Les 10 tests ne constituent pas une preuve de sécurité complète. Voir la checklist de préproduction dans README.md avant toute activation. Ce pilote ne doit pas être présenté comme un système médical certifié ou un produit prêt à collecter des données sans configuration et recette.
+Cette version ne prétend pas être un logiciel médical certifié ni une solution juridiquement approuvée.

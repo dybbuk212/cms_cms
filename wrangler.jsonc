@@ -1,14 +1,21 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "dr-chaibi-cms",
-  "pages_build_output_dir": "./dist",
+  "name": "cms-cms",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  "d1_databases": [{"binding": "DB", "database_name": "cabinet", "database_id": "REPLACE_WITH_REAL_D1_DATABASE_ID", "migrations_dir": "migrations"}],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api", "/api/*", "/admin", "/admin/*", "/articles/*", "/ar/articles/*", "/sitemap.xml"]
+  },
+  // D1 omitted until your REAL database ID is known. See the D1 example file.
   "vars": {
     "SITE_URL": "https://dermatologue-tanger.com",
-    "NOTIFICATIONS_ENABLED": "false",
     "BOOKING_ENABLED": "false",
-    "TURNSTILE_SITE_KEY": "",
-    "LEGAL_READY": "false"
+    "LEGAL_READY": "false",
+    "NOTIFICATIONS_ENABLED": "false",
+    "TURNSTILE_SITE_KEY": ""
   }
 }

@@ -30,3 +30,6 @@ Ne pas transmettre leurs valeurs réelles ici. Les configurer dans l’environne
 Aucune durée de conservation n’est imposée par défaut et aucune purge des demandes n’est automatisée. Définir une politique approuvée et une procédure de suppression avant ouverture. `CMS_EDITOR_EMAILS` n’est pas lu par cette version ; utilisez `CMS_ROLES_JSON`.
 
 Les secrets de votre capture ne sont pas accessibles dans cette conversation : leurs valeurs ne sont ni copiées ni devinées dans le projet. Aucune clé n’est intégrée au client React.
+
+## Premier déploiement public
+Le binding D1 est volontairement absent du fichier principal tant que son ID réel est inconnu. Voir README.md et wrangler.d1.example.jsonc pour l’ajouter. Le site public fonctionne mais le CMS et les demandes restent inactifs. Aucun secret réel n’est inclus.

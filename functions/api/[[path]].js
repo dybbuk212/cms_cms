@@ -14,8 +14,8 @@ export async function onRequest(context){
  const {request,env}=context;
  try{
   const url=new URL(request.url),path=url.pathname.replace(/^\/api\/?/,'').replace(/\/$/,'');const method=request.method;
+  if(path==='config'&&method==='GET')return json({bookingEnabled:!!env.DB&&env.BOOKING_ENABLED==='true'&&env.LEGAL_READY==='true',turnstileSiteKey:env.TURNSTILE_SITE_KEY||''});
   if(!env.DB)fail('Database unavailable',503);
-  if(path==='config'&&method==='GET')return json({bookingEnabled:env.BOOKING_ENABLED==='true'&&env.LEGAL_READY==='true',turnstileSiteKey:env.TURNSTILE_SITE_KEY||''});
   if(path==='appointments'&&method==='POST'){
    checkOrigin(request,env);
    if(env.BOOKING_ENABLED!=='true'||env.LEGAL_READY!=='true')fail('Les demandes en ligne ne sont pas encore activées. Appelez le cabinet.',503);

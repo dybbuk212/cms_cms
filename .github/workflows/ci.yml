@@ -16,4 +16,4 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - run: npx wrangler pages functions build --outdir .functions-check
+      - run: npm run check:worker
