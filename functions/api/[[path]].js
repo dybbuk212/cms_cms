@@ -1,3 +1,4 @@
+import {clinicalRoute} from '../_lib/clinical.js';
 import {reasons,normalizePhone} from '../../shared/appointment-fields.js';
 import {availability,assertFree,validateDay,validateInstant,toInstant,localParts,dayTimes} from '../_lib/agenda.js';
 import {json,fail,checkOrigin,readBody,text,requireText,authenticate,permit,audit} from '../_lib/security.js';
@@ -61,7 +62,7 @@ export async function onRequest(context){
     const low=new Date(Date.parse(date+'T00:00:00Z')-86400000).toISOString(),high=new Date(Date.parse(date+'T00:00:00Z')+2*86400000).toISOString();
     const appointments=(await env.DB.prepare("SELECT * FROM appointments WHERE status='confirmed' AND unixepoch(confirmed_at)>=unixepoch(?) AND unixepoch(confirmed_at)<unixepoch(?) ORDER BY confirmed_at").bind(low,high).all()).results.filter(a=>localParts(a.confirmed_at).date===date);
     const blocks=(await env.DB.prepare('SELECT * FROM calendar_blocks WHERE unixepoch(starts_at)<unixepoch(?) AND unixepoch(ends_at)>unixepoch(?) ORDER BY starts_at').bind(high,low).all()).results.filter(b=>localParts(b.starts_at).date<=date&&localParts(new Date(Date.parse(b.ends_at)-1).toISOString()).date>=date);
-    await audit(env.DB,user,'read','calendar',date);return json({...(await availability(env.DB,date)),appointments,blocks});
+    await audit(env.DB,user,'read','calendar',date);return json({...(await availability(env.DB,date)),appointments:appointments.map(a=>({...a,confirmed_local:localParts(a.confirmed_at).time})),blocks:blocks.map(b=>({...b,starts_local:localParts(b.starts_at).date+' '+localParts(b.starts_at).time,ends_local:localParts(b.ends_at).date+' '+localParts(b.ends_at).time}))});
    }
    if(path==='admin/calendar/blocks'&&method==='POST'){
     permit(user,['doctor','secretary']);const d=await readBody(request),date=validateDay(d.date),times=dayTimes(date);
@@ -77,9 +78,10 @@ export async function onRequest(context){
     const name=requireText(d.name,100),phone=requireText(d.phone,16);if(!/^\+[1-9]\d{7,14}$/.test(phone))fail('Téléphone au format international requis.');await assertFree(env.DB,start);
     const id=crypto.randomUUID(),now=stamp();await env.DB.prepare("INSERT INTO appointments(id,name,phone,preferred_date,preferred_period,language,status,confirmed_at,created_at,updated_at,preferred_time) VALUES(?,?,?,?,?,?,'confirmed',?,?,?,?)").bind(id,name,phone,date,Number(d.time.slice(0,2))<12?'morning':'afternoon','fr',start,now,now,d.time).run();await audit(env.DB,user,'manual-booking','appointment',id);return json({ok:true},201);
    }
+   if(path.startsWith('admin/clinical/'))return await clinicalRoute(context,user,path.slice(6));
    if(path==='admin/me'&&method==='GET')return json(user);
    if(path==='admin/appointments'&&method==='GET'){
-    permit(user,['doctor','secretary']);const {results}=await env.DB.prepare('SELECT * FROM appointments ORDER BY created_at DESC LIMIT 200').all();
+    permit(user,['doctor','secretary']);const {results}=await env.DB.prepare('SELECT * FROM appointments ORDER BY created_at DESC LIMIT 200').all();for(const a of results){if(a.confirmed_at){const local=localParts(a.confirmed_at);a.confirmed_local=local.date.split('-').reverse().join('/')+' '+local.time;}}
     await audit(env.DB,user,'read-list','appointments','recent-200');return json(results);
    }
    if(/^admin\/appointments\/[a-f0-9-]{36}$/.test(path)&&method==='PATCH'){
@@ -137,5 +139,5 @@ export async function onRequest(context){
    const lang=url.searchParams.get('lang')==='ar'?'ar':'fr';return json((await env.DB.prepare("SELECT language,slug,title,excerpt,reviewed_at FROM articles WHERE status='published' AND language=? ORDER BY reviewed_at DESC LIMIT 50").bind(lang).all()).results);
   }
   fail('Route not found',404);
- }catch(e){if(String(e.message).includes('AGENDA_CONFLICT'))return json({error:'Conflit : ce créneau est déjà occupé. Actualisez l’agenda.'},409);return json({error:e.status?e.message:'Service indisponible. Réessayez ou contactez le cabinet.'},e.status||503);}
+ }catch(e){if(/UNIQUE constraint failed|CHECK constraint failed|COVERAGE_HOLDER_CONFLICT|CLINICAL_LINK_INVALID/.test(String(e.message)))return json({error:'Données en conflit ou version périmée. Vérifiez les champs et actualisez.'},409);if(String(e.message).includes('AGENDA_CONFLICT'))return json({error:'Conflit : ce créneau est déjà occupé. Actualisez l’agenda.'},409);return json({error:e.status?e.message:'Service indisponible. Réessayez ou contactez le cabinet.'},e.status||503);}
 }

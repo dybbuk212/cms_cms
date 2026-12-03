@@ -16,3 +16,9 @@ dist/
 .worker-check/
 
 preview/
+
+backups/
+private-exports/
+*.sqlite
+*.sqlite3
+*.db

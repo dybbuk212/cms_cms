@@ -2,6 +2,7 @@
 SITE_URL=https://dermatologue-tanger.com
 BOOKING_ENABLED=false
 AGENDA_ENABLED=false
+CLINICAL_ENABLED=false
 LEGAL_READY=false
 NOTIFICATIONS_ENABLED=false
 CF_ACCESS_ISSUER=https://YOUR-TEAM.cloudflareaccess.com

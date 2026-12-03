@@ -1,65 +1,78 @@
-MISE À JOUR v0.3.1 — restauration du formulaire de la capture
+MISE À JOUR v0.4.0 — BACK-OFFICE INTÉGRÉ, DOSSIERS, CONSULTATIONS ET PDF
 
-POUR VOTRE BASE : les trois triggers agenda_* et calendar_blocks ont déjà été créés, selon votre résultat console. NE PAS REJOUER 0002_agenda.sql.
+LIRE AVANT DÉPLOIEMENT — aucune action distante n’a été effectuée par l’assistant.
+Votre base et vos accès existants sont conservés. Cette mise à jour ajoute six tables clinical_* ; elle ne recrée ni appointments ni articles et ne transfère aucun patient automatiquement.
 
-1. Sauvegarder D1 et votre dépôt.
-2. Dans D1 > dermatologue-tanger-cms > Console, vérifier :
-   SELECT name FROM pragma_table_info('appointments') WHERE name IN ('preferred_time','consultation_reason','patient_message');
-   Attendu avant cette mise à jour : preferred_time seulement. Si preferred_time manque, arrêter et diagnostiquer la mise à jour agenda précédente.
-3. Si consultation_reason et patient_message sont absents, exécuter UNE SEULE FOIS chacune des deux commandes de migrations/0003_appointment_details.sql :
-   ALTER TABLE appointments ADD COLUMN consultation_reason TEXT NOT NULL DEFAULT '';
-   ALTER TABLE appointments ADD COLUMN patient_message TEXT NOT NULL DEFAULT '';
-   Si une colonne existe déjà, ne pas rejouer la commande qui la crée ; appliquer seulement celle qui manque. Aucun effacement ni initialisation.
-4. La requête de vérification doit maintenant retourner les trois colonnes.
-5. Remplacer les fichiers à la RACINE DU MÊME DÉPÔT Git connecté à cms-cms, y compris .github. Commit.
-6. Build : npm run build ; Deploy : npx wrangler deploy. Conserver les secrets Cloudflare et le Turnstile maintenant fonctionnel.
-7. Ctrl+F5. Vérifier le formulaire FR/AR, les champs obligatoires, le motif, le message et leur lecture dans /admin/ > Demandes de rendez-vous. Tester avec des données fictives. Ne pas transmettre de renseignements médicaux sensibles dans les tests.
+1 — SAUVEGARDER / PRÉPARER
+- Faire un commit ou une copie de la version actuellement fonctionnelle du dépôt et noter sa version Cloudflare.
+- Sauvegarder/exporter D1 dans un emplacement privé, hors dépôt Git et hors dossier public. Le fichier contient des données personnelles ; le protéger et définir sa conservation.
+- Tester d’abord la migration et le parcours sur une copie isolée de D1 avec des données fictives. Ne pas connecter une prévisualisation publique à la base de production ni la laisser accéder aux vrais dossiers.
+- Conserver vos secrets et règles Access actuels. Le modérateur ne doit pas accéder aux dossiers patients.
 
-L’e-mail est maintenant obligatoire sur le formulaire public, pas sur la saisie administrative téléphonique. Le téléphone marocain local est accepté et normalisé en +212. Les anciens dossiers restent inchangés et affichent « Non renseigné » pour le motif.
-Les demandes en attente ne réservent toujours pas le créneau. Les confirmations et absences bloquent les disponibilités. Les notifications restent désactivées et leur contenu générique n’inclut jamais motif/message.
+2 — VÉRIFICATIONS DE LA BASE EXISTANTE
+Dans Cloudflare > D1 > dermatologue-tanger-cms > Console :
 
-Le motif peut être une donnée de santé ; la politique préparatoire a été mise à jour. Faire valider le traitement, la conservation et les habilitations par le responsable du cabinet avant usage avec de vraies données.
+SELECT name FROM pragma_table_info('appointments') WHERE name IN ('preferred_time','consultation_reason','patient_message');
 
-Le reste du guide ci-dessous concerne l’installation initiale v0.3 UNIQUEMENT pour un autre environnement où cette migration n’a pas encore été faite. Il n’est PAS à répéter sur votre base actuelle.
+Attendu : les trois colonnes (mises à jour précédentes). Si une manque : arrêter et diagnostiquer, ne pas rejouer les migrations initiales.
+Puis :
 
----------------- HISTORIQUE / INSTALLATION AGENDA v0.3 ----------------
+SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'clinical_%';
 
-MISE À JOUR v0.3 — agenda CMS + formulaire 3 étapes + menu légal + retour en haut
+Avant la première installation v0.4, cette requête ne doit retourner aucune table. Si des tables apparaissent déjà : ne pas relancer aveuglément 0004 ; vérifier si la migration est complète ou partielle.
 
-IMPORTANT : contrairement à v0.2, cette version nécessite UNE mise à jour additive D1 AVANT le déploiement du code. Ne pas utiliser db:remote ou migrations apply sur la base initialisée manuellement : cela pourrait tenter de rejouer 0001_initial.sql.
+3 — MIGRATION UNIQUE
+Exécuter UNIQUEMENT migrations/0004_clinical_workspace.sql, une seule fois, après sauvegarde.
+Ne pas exécuter 0001, 0002 ou 0003 et ne pas lancer db:remote / migrations apply sur votre base initialisée manuellement.
 
-1. Sauvegarder le dépôt actuel et exporter/sauvegarder D1 avant intervention.
-2. Cloudflare > Storage & databases > D1 > dermatologue-tanger-cms > Console.
-3. Vérifier : PRAGMA table_info(appointments);
-   Si preferred_time n’existe pas et calendar_blocks n’existe pas, exécuter UNIQUEMENT le contenu de migrations/0002_agenda.sql, UNE SEULE FOIS. Le fichier séparé mise-a-jour-agenda-v0.3-D1.sql contient exactement le même SQL.
-   Si la colonne existe déjà, ne pas rejouer le SQL : vérifier si la mise à jour a déjà été faite. En cas d’état partiel, demander un diagnostic plutôt que supprimer des tables.
-4. Vérifier dans la console :
-   PRAGMA table_info(appointments);
-   SELECT name,type FROM sqlite_master WHERE name LIKE 'agenda_%' OR name='calendar_blocks';
-   Attendus : colonne preferred_time, table calendar_blocks, 3 triggers agenda_*.
-   Les demandes et articles existants sont conservés. Les anciennes demandes n’ont pas d’heure souhaitée ; sélectionner une heure lors de leur confirmation.
-5. Extraire le ZIP et remplacer les fichiers à la RACINE DU MÊME DÉPÔT Git connecté au Worker cms-cms. Inclure les fichiers cachés, notamment .github. Ne pas charger le ZIP lui-même ni créer un sous-dossier.
-6. Conserver les secrets Cloudflare et les règles Access actuels. keep_vars=true conserve les variables non redéfinies ; TURNSTILE_SITE_KEY n’est pas écrasée. Worker, D1 et SITE_URL restent ceux du site workers.dev actuellement utilisé. Aucun changement de domaine/SEO dans cette livraison.
-7. Cloudflare Build = npm run build ; Deploy = npx wrangler deploy.
-8. Commit puis attendre la fin du déploiement. Recharger le site avec Ctrl+F5.
-9. Ouvrir /admin/ > Agenda (médecin et secrétaire). Avant d’annoncer des disponibilités fiables : enregistrer tous les rendez-vous déjà convenus par téléphone ou dans un autre outil et les absences. Les rendez-vous déjà confirmés dans la D1 sont pris en compte automatiquement, avec une durée de 20 minutes.
-10. Tester : formulaire 3 étapes, confirmation d’une demande depuis le CMS, disparition du créneau public confirmé, annulation qui libère le créneau, blocage/déblocage d’une absence, liens du menu des pages légales FR/AR, Retour en haut.
+Méthode recommandée depuis un poste authentifié Cloudflare, à la racine du dépôt extrait :
 
-FONCTIONNEMENT CHOISI
-- 20 minutes par créneau, heure Africa/Casablanca (décalage saisonnier géré).
-- Lundi–vendredi : 09h–12h / 13h–17h ; samedi : 10h–13h30 ; dimanche fermé.
-- Samedi : dernier créneau complet à 13h00, fin à 13h20. Pas de créneau 13h20 qui dépasserait la fermeture.
-- Horizon public : 90 jours maximum ; heures passées retirées.
-- Une demande en attente NE bloque PAS un créneau. Plusieurs patients peuvent demander la même heure. Seule une confirmation humaine le réserve ; les confirmations concurrentes sont contrôlées côté base.
-- Absence : blocage d’un créneau ou journée. Impossible de bloquer par-dessus un rendez-vous confirmé ; traiter ce rendez-vous avant de bloquer.
-- Aucune synchronisation avec Google Calendar, Outlook ou autre outil externe. Toute saisie téléphonique doit être reportée dans le CMS.
-- Notifications e-mail/WhatsApp toujours désactivées. Aucun envoi automatique pour une saisie manuelle au cabinet.
-- Historique v0.3 : formulaire sans motif et e-mail facultatif. En v0.3.1 : motif requis, message facultatif et e-mail requis, voir instructions en tête de document.
+npx wrangler d1 execute DB --remote --file=migrations/0004_clinical_workspace.sql
 
-NE PAS : recréer D1, supprimer les tables, rejouer 0001_initial.sql ou toucher aux clés Turnstile maintenant fonctionnelles.
+Le même contenu SQL peut être collé dans la console D1 ; copier le contenu du fichier, pas son lien ni son nom. Si la console refuse les triggers, conserver chaque bloc CREATE TRIGGER ... END; complet, ou utiliser Wrangler avec --file. Si une commande échoue, arrêter et envoyer l’erreur, sans supprimer les tables.
 
-Tests locaux réussis, pas de migration ni de déploiement distant effectué par l’assistant. Vérification de production nécessaire après installation.
+Vérifier après installation :
 
-Alternative à la console, depuis un poste déjà authentifié Cloudflare, après sauvegarde et vérification que la mise à jour n’a pas déjà été exécutée :
-  npx wrangler d1 execute DB --remote --file=migrations/0002_agenda.sql
-Cette commande exécute seulement ce fichier. Ne pas utiliser migrations apply ni db:remote pour la base existante.
+SELECT name,type FROM sqlite_master WHERE name LIKE 'clinical_%' ORDER BY type,name;
+
+Attendu : 6 tables clinical_patients, clinical_appointment_links, clinical_consultations, clinical_revisions, clinical_coverages, clinical_document_events ; 6 triggers explicites et 5 index explicites (hors auto-index SQLite).
+
+4 — MISE À JOUR DU DÉPÔT
+- Extraire le ZIP ; remplacer les fichiers à la RACINE DU MÊME DÉPÔT connecté à cms-cms. Inclure les fichiers cachés .github, .gitignore, etc. Ne pas charger le ZIP lui-même ni imbriquer un sous-dossier.
+- Ne pas copier node_modules ou dist depuis votre poste. Ils sont reconstruits.
+- Worker et D1 : mêmes noms et même identifiant D1 dans wrangler.jsonc. SITE_URL reste https://cms-cms.jkharchafi.workers.dev ; aucun changement de domaine/SEO.
+- keep_vars=true ; TURNSTILE_SITE_KEY n’est pas redéfinie. Les secrets Access, rôles, Turnstile et anti-abus restent côté Cloudflare. Aucune clé privée dans le code.
+- CLINICAL_ENABLED=true est défini dans la livraison : appliquer la migration AVANT déploiement. En cas de désactivation, passer ce paramètre à false dans wrangler.jsonc et committer (ne pas seulement modifier le tableau de bord, car le prochain déploiement réappliquerait true).
+- BOOKING_ENABLED=true, AGENDA_ENABLED=true, LEGAL_READY=true reprennent vos réglages existants ; ils ne constituent pas une certification médicale/juridique. NOTIFICATIONS_ENABLED=false reste inchangé.
+- Build : npm run build
+- Deploy : npx wrangler deploy
+- Faire le commit et attendre les contrôles GitHub + Workers Builds. Node 22.12+ ; Node 24 convient. Ne pas utiliser Cloudflare Pages.
+
+5 — RECETTE AVEC DONNÉES FICTIVES À /admin/
+1. Créer une demande depuis le site public, vérifier le Turnstile réel.
+2. Confirmer l’heure depuis Demandes ; le créneau doit disparaître du site public.
+3. Cliquer Dossier patient / arrivée / consultation sur la demande confirmée.
+4. Rechercher le vrai bénéficiaire (qui peut être différent du demandeur), choisir un dossier ou créer son identité. Ne pas fusionner sur le nom ou le téléphone seulement.
+5. Choisir le rendez-vous confirmé et cliquer Rattacher après vérification. Un rendez-vous déjà rattaché à un autre patient ne peut pas être réassigné dans l’interface : escalader au responsable plutôt que fusionner les dossiers.
+6. Patient arrivé, puis Ouvrir / commencer la consultation (médecin uniquement). Le début réel est distinct de l’heure prévue. Le démarrage n’attend pas artificiellement l’heure du RDV et reste une action humaine.
+7. Renseigner observation, CIM-10, actes / NGAP, honoraires et prescription. Aucune suggestion automatique de code, diagnostic ou médicament.
+8. Enregistrer un brouillon puis rouvrir pour vérifier la persistance. Saisie incomplète de médicament permise au brouillon, mais refusée à la validation.
+9. Vérifier identité, médicaments, doses, voie, durée et précautions. Cocher la validation médecin puis Valider.
+10. Documents / mutuelle : prévisualiser et télécharger ordonnance ou état des honoraires. Le PDF est réellement généré dans le navigateur, en français, avec INPE 145256302 et Code 128. Signature et cachet vierges. Tester l’impression et la lecture du code-barres sur papier.
+11. État des honoraires NON acquitté : ne prouve pas un paiement. Les médicaments prescrits ne sont pas ajoutés aux frais.
+12. Enregistrer une affiliation au dossier, titulaire et relation ; le titulaire est un autre dossier patient pour conjoint/enfant. Dates et cohérence contrôlées ; aucune interrogation d’éligibilité auprès de l’organisme.
+13. Préparation administrative mutuelle : export explicitement NON OFFICIEL, ne pas déposer. Aucun formulaire réglementaire CNSS/CNOPS/MGPAP activé.
+14. Ouvrir une révision avec motif pour corriger une consultation validée : ancien instantané conservé, nouvelle validation nécessaire pour générer.
+15. Tester le rôle secrétaire : accès administratif / arrivées / affiliations autorisés, consultation clinique et export des documents médicaux interdits côté serveur. Modérateur exclu du module.
+16. Vérifier aussi public FR/AR, pages légales, articles, agenda, retour en haut et récupération des données existantes.
+
+6 — CONDITIONS AVANT USAGE RÉEL
+- Les contrôles locaux ne constituent pas une autorisation de mise en production ni un audit de sécurité indépendant.
+- Valider la base légale, les formalités applicables, les droits d’accès, la conservation/suppression, les sauvegardes et la gestion d’incident avec le responsable du cabinet.
+- Aucune purge automatique, sauvegarde programmée ou restauration automatisée n’est fournie ; organiser et tester ces procédures.
+- Les données et instantanés cliniques sont enregistrés dans D1 ; les PDF téléchargés doivent être protégés sur les postes. Aucun envoi à une IA ou à un fournisseur de PDF externe. Pas de R2 dans cette livraison.
+- Les référentiels CIM-10/NGAP/médicaments seront importés ultérieurement après fourniture, vérification et autorisation d’utilisation ; la saisie actuelle est manuelle.
+- Les modèles officiels d’assurance restent à superposer/valider. Une préparation administrative n’est pas une feuille officielle.
+
+7 — RETOUR ARRIÈRE
+Si un problème apparaît : désactiver le module via CLINICAL_ENABLED=false dans le dépôt, ou redéployer le code v0.3.1 sauvegardé. Ne pas supprimer les tables clinical_* pour revenir en arrière : conserver les données et diagnostiquer. L’ancien code ignore ces tables ; les anciennes tables n’ont pas été modifiées par 0004.

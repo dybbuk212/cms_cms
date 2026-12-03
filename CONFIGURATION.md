@@ -1,43 +1,37 @@
-# Paramètres Cloudflare
+# Configuration v0.4
 
-Ne pas transmettre leurs valeurs réelles ici. Les configurer dans l’environnement Production et, séparément, Preview si nécessaire.
+Conserver le Worker, la D1 et les secrets existants. Lire UPDATE-REPO.txt avant déploiement.
 
-| Nom | Type conseillé | Usage |
-|---|---|---|
-| DB | Binding D1 | Base créée avec la migration fournie |
-| SITE_URL | Texte | Conserver `https://cms-cms.jkharchafi.workers.dev` pour cette livraison fonctionnelle |
-| CF_ACCESS_ISSUER | Secret ou texte | Issuer exact de votre équipe Access |
-| CF_ACCESS_AUD | Secret ou texte | Audience de l’application Access protégeant les routes admin |
-| CMS_ROLES_JSON | Secret | JSON e-mail → `doctor`, `secretary` ou `moderator` |
-| RATE_LIMIT_SALT | Secret | Longue chaîne aléatoire privée pour le hachage IP anti-abus |
-| TURNSTILE_SITE_KEY | Texte | Clé publique du widget autorisé sur le vrai domaine |
-| TURNSTILE_SECRET_KEY | Secret | Clé privée de vérification serveur |
-| RDV_FROM | Texte ou secret | Expéditeur réellement vérifié dans Resend |
-| RDV_TO | Secret | E-mail du secrétariat |
-| DOCTOR_EMAIL | Secret | E-mail du médecin |
-| RESEND_API_KEY | Secret | Clé privée d’envoi Resend |
-| WHATSAPP_TOKEN | Secret | Jeton privé WhatsApp Business Platform |
-| WHATSAPP_PHONE_NUMBER_ID | Secret ou texte | Identifiant Meta du numéro, pas le numéro lui-même |
-| WHATSAPP_GRAPH_VERSION | Texte | Version Graph API supportée, format `vN.N` |
-| WHATSAPP_TEMPLATE_FR | Texte | Nom exact du modèle FR approuvé, un paramètre de corps |
-| WHATSAPP_TEMPLATE_AR | Texte | Nom exact du modèle AR approuvé, un paramètre de corps |
-| WHATSAPP_LANGUAGE_FR | Texte | Code exact de langue du modèle (par défaut `fr`) |
-| WHATSAPP_LANGUAGE_AR | Texte | Code exact de langue du modèle (par défaut `ar`) |
-| LEGAL_READY | Texte | `false` jusqu’aux validations réelles |
-| AGENDA_ENABLED | Texte | `true` uniquement après application de `0002_agenda.sql` et saisie des rendez-vous/absences du cabinet |
-| BOOKING_ENABLED | Texte | `false` jusqu’à l’ouverture approuvée |
-| NOTIFICATIONS_ENABLED | Texte | `false` jusqu’aux tests d’envoi approuvés |
+| Paramètre | Valeur / fonction |
+|---|---|
+| Worker | cms-cms |
+| DB | D1 dermatologue-tanger-cms, ID existant dans wrangler.jsonc |
+| SITE_URL | https://cms-cms.jkharchafi.workers.dev, sans slash final |
+| BOOKING_ENABLED | true, réglage actuel conservé |
+| AGENDA_ENABLED | true, migrations précédentes déjà appliquées |
+| CLINICAL_ENABLED | true après migration 0004 et recette ; false pour désactiver le module |
+| LEGAL_READY | true reprend votre réglage, pas une nouvelle validation juridique |
+| NOTIFICATIONS_ENABLED | false |
+| TURNSTILE_SITE_KEY | clé publique existante, non redéfinie dans wrangler |
+| TURNSTILE_SECRET_KEY | Secret existant, ne pas remplacer |
+| RATE_LIMIT_SALT | Secret existant anti-abus |
+| CF_ACCESS_ISSUER | Issuer existant de l’équipe Cloudflare Access |
+| CF_ACCESS_AUD | Audience existante de l’application protégeant l’administration |
+| CMS_ROLES_JSON | Mapping existant e-mail en minuscules vers doctor, secretary ou moderator |
 
-Aucune durée de conservation n’est imposée par défaut et aucune purge des demandes n’est automatisée. Définir une politique approuvée et une procédure de suppression avant ouverture. `CMS_EDITOR_EMAILS` n’est pas lu par cette version ; utilisez `CMS_ROLES_JSON`.
+keep_vars=true conserve les variables du tableau de bord non redéfinies. Les variables explicitement présentes dans wrangler reprennent leur valeur du dépôt à chaque déploiement. Tous les secrets restent dans Cloudflare, aucun dans Git.
 
-Les secrets de votre capture ne sont pas accessibles dans cette conversation : leurs valeurs ne sont ni copiées ni devinées dans le projet. Aucun secret n’est intégré au client React. La clé publique Turnstile est transmise par /api/config.
+L’application Access doit protéger /admin, /admin/* et /api/admin/* sur chaque domaine réellement utilisé. Ne pas protéger tout le site patient. Le Worker refuse lui-même les API administratives sans JWT signé valide et rôle autorisé. Le modérateur reste exclu du module clinique. Le secrétariat ne peut pas lire les consultations ni générer leurs documents.
 
+## Installation D1
+Sauvegarde et test sur copie avant toute opération. Pour la base v0.3.1 existante : appliquer UNIQUEMENT migrations/0004_clinical_workspace.sql, une seule fois. Ne pas exécuter db:remote ou migrations apply si le suivi CLI initial n’a pas été établi. Ne pas modifier les tables appointments/articles existantes.
 
-## État de cette mise à jour v0.3
-Worker cms-cms et base dermatologue-tanger-cms existants. Le binding DB et son ID réel sont déjà inscrits dans wrangler.jsonc. BOOKING_ENABLED et LEGAL_READY restent true comme dans votre configuration communiquée ; NOTIFICATIONS_ENABLED reste false. SITE_URL reste https://cms-cms.jkharchafi.workers.dev pour ne pas casser les envois actuels. Conserver les secrets et le widget public actuels dans Cloudflare. keep_vars=true préserve les variables de tableau de bord non redéfinies, notamment TURNSTILE_SITE_KEY. Aucun secret n’est ajouté dans le code. Ne pas recréer la base ni rejouer sa migration initiale pour cette mise à jour.
+## PDF
+Génération locale dans le navigateur : pdf-lib, fontkit et JsBarcode installés dans le package-lock ; police DejaVu servie par le Worker avec sa licence. Aucun CDN ni service PDF externe. Pas de R2 ni de fichier archivé. D1 conserve les données des versions validées et de chaque génération.
 
-## Migration agenda obligatoire
-Lire UPDATE-REPO.txt : sauvegarder et exécuter seulement migrations/0002_agenda.sql une fois dans la console de la base existante AVANT déploiement. Ne pas utiliser migrations apply contre cette base initialisée manuellement et ne jamais rejouer 0001_initial.sql. Les anciens rendez-vous/demandes sont conservés.
+Identité dans shared/clinical-validation.js : Dr Yassir Chaibi, DERMATOLOGUE, INPE 145256302, adresse et téléphone fournis. Code 128 imprimé avec le numéro lisible, cachet/signature vierges. Les prescriptions sont en français ; la lisibilité des noms multilingues et des mises en page longues doit être vérifiée dans les PDF et sur papier avant usage.
 
-## v0.3.1 — détails de la demande
-Sur votre base où v0.3 est déjà appliquée, exécuter seulement 0003_appointment_details.sql, une seule fois, après sauvegarde et contrôle des colonnes. Ne pas rejouer 0002. Cette étape ne modifie aucun secret ni indicateur Cloudflare. Motif et message restent dans l’espace patient sécurisé du médecin et du secrétariat, jamais dans les notifications génériques.
+## Dépendances futures
+Aucun abonnement médical externe, référentiel officiel, connexion mutuelle ou envoi automatique supplémentaire activé. Les identifiants d’envoi Resend/WhatsApp existants restent inutilisés tant que NOTIFICATIONS_ENABLED=false. Les modèles CNSS/CNOPS/MGPAP sur fond officiel et leurs plans de champs ne sont pas livrés comme exports réglementaires : seule une préparation NON OFFICIELLE est proposée.
+
+Définir les durées de conservation des dossiers, versions, événements et sauvegardes, puis implémenter une procédure approuvée de suppression et de restauration. Aucun effacement automatique dans cette version.

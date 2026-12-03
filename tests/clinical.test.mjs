@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {patientInput,calendarDate,clinicalInput,totalCentimes,provider} from '../shared/clinical-validation.js';
+import {onRequest} from '../functions/api/[[path]].js';
+const p={full_name:'Patient Test',sex:'U',birth_date:'1990-03-07',cin:'ab123456',phone:'0612345678'};
+test('Clinical patient normalizes CIN and phone',()=>{const d=patientInput(p);assert.equal(d.cin,'AB123456');assert.equal(d.phone,'+212612345678');});
+test('Impossible and future birth dates rejected',()=>{assert.throws(()=>calendarDate('2026-02-30'));assert.throws(()=>patientInput({...p,birth_date:'2999-01-01'}));});
+test('Clinical patient rejects invalid CIN, email and sex',()=>{for(const bad of [{cin:'ABC123456'},{email:'invalid'},{sex:'X'}])assert.throws(()=>patientInput({...p,...bad}));});
+test('Clinical money uses nonnegative integer centimes',()=>{const d=clinicalInput({acts:[{label:'Test',amountCentimes:12345}],medications:[]});assert.equal(totalCentimes(d),12345);for(const amountCentimes of [-1,1.5,Infinity])assert.throws(()=>clinicalInput({acts:[{label:'Test',amountCentimes}],medications:[]}));});
+test('Validation requires complete manually entered medication lines',()=>{const d={acts:[],medications:[{name:'Test',strength:'',dose:'',duration:''}]};assert.doesNotThrow(()=>clinicalInput(d,false));assert.throws(()=>clinicalInput(d,true));});
+test('No clinical payload without signed Access identity',async()=>{const r=await onRequest({request:new Request('https://example.org/api/admin/clinical/patients'),env:{DB:{},CF_ACCESS_ISSUER:'https://cabinet.cloudflareaccess.com',CF_ACCESS_AUD:'test'},waitUntil(){}});assert.equal(r.status,401);});
+test('Clinical write rejected for foreign origin before reaching database',async()=>{const r=await onRequest({request:new Request('https://example.org/api/admin/clinical/patients',{method:'POST',headers:{Origin:'https://evil.example','Content-Type':'application/json'},body:'{}'}),env:{DB:{},SITE_URL:'https://example.org'},waitUntil(){}});assert.notEqual(r.status,200);});
+test('Provider has exact supplied INPE, no fabricated additional identifier',()=>{assert.equal(provider.inpe,'145256302');assert.equal(provider.specialty,'DERMATOLOGUE');assert.equal(provider.orderNumber,undefined);});

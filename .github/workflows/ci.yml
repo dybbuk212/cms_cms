@@ -16,6 +16,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run test:integration
+      - run: npm run test:clinical
       - run: python3 tests/agenda-sql.py
       - run: npm run build
       - run: npm run check:worker

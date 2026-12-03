@@ -1,6 +1,6 @@
 {
   "name": "cms-cms",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -14,11 +14,15 @@
     "deploy:full": "npm run build && wrangler deploy",
     "check:worker": "wrangler deploy --dry-run --outdir .worker-check",
     "preview:html": "node scripts/export-preview.mjs",
-    "test:integration": "node tests/agenda-integration.mjs"
+    "test:integration": "node tests/agenda-integration.mjs",
+    "test:clinical": "node tests/clinical-integration.mjs"
   },
   "dependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
     "jose": "^6.0.0",
+    "jsbarcode": "^3.12.3",
     "lucide-react": "^0.468.0",
+    "pdf-lib": "^1.17.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
