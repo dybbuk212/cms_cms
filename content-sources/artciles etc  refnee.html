@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guides dermatologiques | Dr Yassir Chaibi, dermatologue à Tanger</title>
+<meta name="description" content="Six guides du cabinet du Dr Yassir Chaibi, dermatologue à Tanger : acné, chute de cheveux, taches, soleil, cicatrices, préparer son rendez-vous.">
+
+<!--
+  NOTES POUR L’INTÉGRATION (à retirer avant mise en ligne)
+  - Contenu tiré uniquement des cahiers du 14 novembre 2026. Aucun fait médical ajouté.
+  - Guide « Le soleil et votre peau » : les cahiers ne contiennent pas de conseils de prévention
+    solaire détaillés. Texte volontairement limité ; à compléter par le Dr Chaibi si besoin.
+  - Ligne visible « Contenu médical » (relecteur + date) et balisage MedicalWebPage
+    (lastReviewed / reviewedBy) : à ajouter quand le cabinet aura validé les textes.
+  - Liens internes : seules les pages dont l’URL figure dans les cahiers sont liées.
+    « Grains de beauté et dermoscopie » (page à créer), « Lasers médicaux »,
+    « Dermatologie de l’enfant » et « Présentation du Dr Chaibi » restent en texte.
+  - Illustrations des cartes : reprendre celles du site dans .card-media.
+  - Aucune photo avant/après, aucune marque dans les titres.
+-->
+
+<style>
+:root{
+  --bg:#faf9f4; --ink:#26352b; --muted:#5b695e; --line:#e1dfd2;
+  --sage:#8fa58a; --sage-d:#4a6548; --ochre:#d9a95a; --terra:#a9533b;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.65}
+a{color:var(--sage-d);text-underline-offset:.15em}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:.5rem 1rem;z-index:20}
+.skip:focus{left:0}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+.eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 .6rem}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:1rem}
+h2{font-size:clamp(1.6rem,3.5vw,2.1rem);margin-bottom:.75rem}
+h3{font-size:1.25rem;margin:2rem 0 .6rem}
+
+/* En-tête */
+.hero{padding:3.5rem 0 2rem}
+.intro{max-width:42rem;font-size:1.1rem;margin:0 0 1rem}
+.meta{color:var(--muted);font-size:.9rem;margin:0}
+
+/* Sommaire en cartes */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;list-style:none;margin:1rem 0 3rem;padding:0}
+.card{display:block;text-decoration:none;color:inherit}
+.card-media{display:flex;justify-content:space-between;align-items:flex-start;height:9.5rem;border-radius:1rem;padding:1rem 1.1rem;background:var(--tint);font-family:var(--serif);font-size:1.6rem;color:var(--sage-d);transition:transform .2s}
+.card:hover .card-media{transform:translateY(-2px)}
+.card-media .arrow{font-family:var(--sans);font-size:1.1rem;color:var(--ink)}
+.card .eyebrow{margin:.9rem 0 .3rem}
+.card h3{margin:0 0 .7rem;font-size:1.3rem}
+.card .more{font-size:.85rem;color:var(--ink)}
+.card:focus-visible{outline:3px solid var(--ochre);outline-offset:4px;border-radius:1rem}
+
+/* Articles */
+.guide{max-width:44rem;margin:0 auto;padding:3.5rem 0;border-top:1px solid var(--line)}
+.theme{display:inline-block;margin:.25rem 0 1.25rem;padding:.25rem .8rem;border-radius:999px;background:#ece8d7;font-size:.82rem;text-decoration:none;color:var(--ink)}
+.theme:hover{background:#e2ddc6}
+.lead{font-size:1.12rem}
+.guide p{margin:.6rem 0}
+.guide ul,.guide ol{margin:.6rem 0;padding-left:1.3rem}
+.guide li{margin:.35rem 0}
+.note{margin:1.5rem 0;padding:1rem 1.2rem;border-radius:.75rem;background:#e8eee5;border-left:4px solid var(--sage)}
+.note.alert{background:#f6e6df;border-left-color:var(--terra)}
+.note p{margin:.2rem 0}
+.note strong{font-weight:700}
+.seealso{margin-top:2rem;font-size:.92rem;color:var(--muted)}
+.top{display:inline-block;margin-top:1rem;font-size:.85rem}
+
+/* Bloc rendez-vous */
+.cta{background:#e8eee5;padding:3.5rem 0;margin-top:1rem}
+.cta .wrap{max-width:44rem}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1.5rem;margin:1.25rem 0;font-size:.95rem}
+.hours dt{font-weight:700}
+.hours dd{margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:999px;border:1.5px solid var(--sage-d);background:var(--sage-d);color:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--sage-d)}
+.btn:hover{filter:brightness(1.08)}
+.legal{font-size:.85rem;color:var(--muted)}
+footer{padding:2.5rem 0 3rem;font-size:.85rem;color:var(--muted)}
+footer p{margin:.3rem 0}
+
+/* Barre fixe mobile */
+.bar{display:none}
+@media (max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:720px){
+  .cards{grid-template-columns:1fr}
+  .bar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:10}
+  .bar a{padding:.9rem .5rem;text-align:center;font-size:.9rem;font-weight:600;color:var(--ink);text-decoration:none}
+  .bar a+a{border-left:1px solid var(--line)}
+  body{padding-bottom:3.6rem}
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#guides">Aller aux guides</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Cabinet du Dr Yassir Chaibi · Dermatologue à Tanger</p>
+    <h1>Guides dermatologiques</h1>
+    <p class="intro">Six guides pour comprendre ce qui se passe en consultation et mieux la préparer. Ils sont généraux : ils ne permettent pas de reconnaître une maladie soi-même et ne remplacent pas un examen.</p>
+    <p class="meta">Consultations sur rendez-vous · Français et arabe · 39, avenue Prince Moulay Abdellah, Tanger</p>
+  </div>
+</header>
+
+<main id="guides">
+  <div class="wrap">
+    <nav aria-label="Sommaire des guides">
+      <ul class="cards">
+        <li><a class="card" href="#acne">
+          <span class="card-media" style="--tint:#e9e7d6" aria-hidden="true"><span>01</span><span class="arrow">↗</span></span>
+          <p class="eyebrow">Conseil dermatologique</p>
+          <h3>Acné&nbsp;: mieux comprendre sa peau</h3>
+          <span class="more">Lire le guide →</span></a></li>
+        <li><a class="card" href="#cheveux">
+          <span class="card-media" style="--tint:#d9e2d6" aria-hidden="true"><span>02</span><span class="arrow">↗</span></span>
+          <p class="eyebrow">Cheveux</p>
+          <h3>Chute de cheveux&nbsp;: quand consulter&nbsp;?</h3>
+          <span class="more">Lire le guide →</span></a></li>
+        <li><a class="card" href="#taches">
+          <span class="card-media" style="--tint:#ecdccb" aria-hidden="true"><span>03</span><span class="arrow">↗</span></span>
+          <p class="eyebrow">Pigmentation</p>
+          <h3>Taches pigmentaires</h3>
+          <span class="more">Lire le guide →</span></a></li>
+        <li><a class="card" href="#soleil">
+          <span class="card-media" style="--tint:#efe5c6" aria-hidden="true"><span>04</span><span class="arrow">↗</span></span>
+          <p class="eyebrow">Prévention</p>
+          <h3>Le soleil et votre peau</h3>
+          <span class="more">Lire le guide →</span></a></li>
+        <li><a class="card" href="#cicatrices">
+          <span class="card-media" style="--tint:#dfe6d9" aria-hidden="true"><span>05</span><span class="arrow">↗</span></span>
+          <p class="eyebrow">Peau</p>
+          <h3>Comprendre les cicatrices</h3>
+          <span class="more">Lire le guide →</span></a></li>
+        <li><a class="card" href="#rendez-vous">
+          <span class="card-media" style="--tint:#d6e0d4" aria-hidden="true"><span>06</span><span class="arrow">↗</span></span>
+          <p class="eyebrow">Consultation</p>
+          <h3>Préparer votre rendez-vous</h3>
+          <span class="more">Lire le guide →</span></a></li>
+      </ul>
+    </nav>
+
+    <!-- 1. ACNÉ -->
+    <article class="guide" id="acne">
+      <p class="eyebrow">Conseil dermatologique</p>
+      <h2>Acné&nbsp;: mieux comprendre sa peau</h2>
+      <a class="theme" href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/#peau">Thème&nbsp;: Acné &amp; cicatrices</a>
+
+      <p class="lead">L’acné se prend en charge en dermatologie médicale. Avant de choisir un traitement, la consultation commence par un diagnostic&nbsp;: des symptômes proches peuvent correspondre à des maladies différentes.</p>
+
+      <h3>Ce que la consultation permet de préciser</h3>
+      <p>Le médecin s’intéresse d’abord à vos symptômes et à leur évolution, puis examine la peau. Le traitement et le suivi dépendent du diagnostic, de l’âge, des antécédents, des traitements en cours et de la gêne au quotidien.</p>
+      <p>Le cabinet reçoit pour l’acné, la rosacée (rougeurs et boutons du visage), les rougeurs persistantes et les marques laissées par les boutons.</p>
+
+      <h3>Acné et soins esthétiques</h3>
+      <p>Certains soins de la peau peuvent être discutés en complément. Ils ne remplacent pas le diagnostic.</p>
+      <ul>
+        <li><strong>Hydradermabrasion.</strong> Soin qui associe nettoyage, exfoliation, extraction et hydratation. Il vise surtout l’éclat et le confort de la peau et ne remplace pas le traitement médical d’une acné.</li>
+        <li><strong>Peelings chimiques.</strong> Exfoliation médicale d’intensité variable, qui peut être discutée dans certains cas d’acné. Le phototype et le risque de taches après le peeling guident le choix.</li>
+        <li><strong>Microneedling.</strong> Il n’est discuté qu’en l’absence d’infection ou d’inflammation active.</li>
+      </ul>
+      <div class="note">
+        <p><strong>Avant un acte esthétique,</strong> signalez au médecin une infection, un bouton inflammatoire ou un herpès.</p>
+      </div>
+
+      <h3>Chez l’adolescent</h3>
+      <p>Le cabinet reçoit les adolescents (acné de l’adolescent), les enfants et les nourrissons. Les explications sont données aux parents et adaptées à l’âge de l’enfant.</p>
+
+      <h3>À apporter</h3>
+      <p>Vos ordonnances, la liste des traitements et des produits déjà utilisés, vos résultats d’examens. Des photos montrant l’évolution peuvent aider.</p>
+
+      <p class="seealso">Voir aussi&nbsp;: <a href="#cicatrices">Comprendre les cicatrices</a> · <a href="#rendez-vous">Préparer votre rendez-vous</a> · <a href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/#peau">Dermatologie médicale</a></p>
+      <a class="top" href="#guides">↑ Retour aux guides</a>
+    </article>
+
+    <!-- 2. CHEVEUX -->
+    <article class="guide" id="cheveux">
+      <p class="eyebrow">Cheveux</p>
+      <h2>Chute de cheveux&nbsp;: quand consulter&nbsp;?</h2>
+      <a class="theme" href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/#cheveux">Thème&nbsp;: Cheveux &amp; cuir chevelu</a>
+
+      <p class="lead">Une chute de cheveux n’a pas toujours la même cause. L’examen du cuir chevelu, la répartition de la chute et son évolution orientent le diagnostic.</p>
+
+      <h3>Les situations pour lesquelles le cabinet reçoit</h3>
+      <ul>
+        <li>Chute diffuse, chute brutale ou perte de cheveux par plaques.</li>
+        <li>Calvitie (alopécie androgénétique), pelade, suspicion d’alopécie cicatricielle.</li>
+        <li>Pellicules, dermatite séborrhéique, psoriasis, démangeaisons du cuir chevelu.</li>
+        <li>Inflammation, douleur, croûtes, pustules ou suspicion d’infection.</li>
+        <li>Cheveux fragiles ou cassants, effets de certaines coiffures ou pratiques capillaires.</li>
+      </ul>
+      <p>Cette liste aide à s’orienter. Elle ne permet pas de reconnaître une maladie soi-même&nbsp;: des problèmes d’aspect proche peuvent demander des traitements différents.</p>
+
+      <h3>Comment la cause est recherchée</h3>
+      <p>Selon le cas, un examen au dermoscope (trichoscopie) ou un bilan sanguin ciblé peuvent être proposés. Tous les examens ne sont pas nécessaires pour chaque patient, et ils ne sont pas toujours faits le jour même.</p>
+
+      <h3>Et le PRP&nbsp;?</h3>
+      <p>Le PRP (plasma riche en plaquettes) du cuir chevelu peut être discuté pour certaines chutes de cheveux, après diagnostic. Il ne remplace ni le bilan ni le traitement de la cause.</p>
+
+      <h3>Un kyste ou un nodule du cuir chevelu</h3>
+      <p>Un kyste, un nodule ou une autre lésion du cuir chevelu peut être prélevé ou retiré. Le geste tient compte de la circulation sanguine, importante à cet endroit, et de l’implantation des cheveux.</p>
+
+      <h3>À apporter</h3>
+      <p>Vos ordonnances, la liste des traitements et des produits déjà utilisés, vos résultats d’examens. Des photos montrant l’évolution peuvent aider.</p>
+
+      <p class="seealso">Voir aussi&nbsp;: <a href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/#cheveux">Chute de cheveux et maladies du cuir chevelu</a> · <a href="https://dermatologue-tanger.com/medecineesthetique-tanger/">Médecine esthétique</a> · <a href="https://dermatologue-tanger.com/chirurgiedermatologique-tanger/">Chirurgie dermatologique</a></p>
+      <a class="top" href="#guides">↑ Retour aux guides</a>
+    </article>
+
+    <!-- 3. TACHES PIGMENTAIRES -->
+    <article class="guide" id="taches">
+      <p class="eyebrow">Pigmentation</p>
+      <h2>Taches pigmentaires</h2>
+      <a class="theme" href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/#peau">Thème&nbsp;: Pigmentation &amp; taches</a>
+
+      <p class="lead">Le cabinet prend en charge les taches brunes du visage (mélasma), le vitiligo et les autres troubles de la pigmentation. Le diagnostic vient avant tout traitement.</p>
+
+      <h3>Mélasma&nbsp;: diagnostic et protection solaire d’abord</h3>
+      <p>Le mélasma demande d’abord un diagnostic et une protection solaire stricte. Certains actes aident dans des cas choisis&nbsp;; d’autres peuvent aggraver les taches.</p>
+      <p>Selon la situation, un peeling peut être discuté. Le phototype et le risque de taches après le peeling guident le choix.</p>
+
+      <div class="note">
+        <p><strong>Peaux mates.</strong> Une peau mate peut développer des taches après une inflammation ou un acte trop agressif. La technique, la préparation de la peau, la protection solaire et le suivi sont choisis en conséquence. Un protocole plus fort n’est pas un meilleur protocole.</p>
+      </div>
+
+      <h3>Une tache qui change&nbsp;: à montrer sans tarder</h3>
+      <p>Un grain de beauté ou une autre lésion qui grossit, change de forme ou de couleur, saigne, forme une plaie ou ne cicatrise pas doit être examiné. Selon l’examen, le médecin propose une surveillance, une biopsie ou une ablation.</p>
+      <p>L’examen peut se faire au dermoscope, une loupe éclairée qui montre les détails de la peau.</p>
+      <div class="note alert">
+        <p><strong>Quand consulter sans tarder&nbsp;?</strong> Une lésion qui saigne, change rapidement, devient douloureuse ou ne cicatrise pas doit être montrée à un médecin. En cas de symptômes sévères ou d’aggravation rapide, contactez les urgences.</p>
+      </div>
+
+      <p class="seealso">Voir aussi&nbsp;: <a href="#soleil">Le soleil et votre peau</a> · <a href="https://dermatologue-tanger.com/medecineesthetique-tanger/">Médecine esthétique</a> · <a href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/#peau">Dermatologie médicale</a></p>
+      <a class="top" href="#guides">↑ Retour aux guides</a>
+    </article>
+
+    <!-- 4. SOLEIL -->
+    <article class="guide" id="soleil">
+      <p class="eyebrow">Prévention</p>
+      <h2>Le soleil et votre peau</h2>
+      <a class="theme" href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/#peau">Thème&nbsp;: Pigmentation &amp; taches</a>
+
+      <p class="lead">Le soleil intervient dans plusieurs situations de dermatologie. Les consignes de protection précises sont celles indiquées par le médecin pour votre situation.</p>
+
+      <h3>Quand la protection solaire fait partie de la prise en charge</h3>
+      <ul>
+        <li><strong>Taches et mélasma.</strong> Diagnostic et protection solaire d’abord&nbsp;; le mélasma demande une protection solaire stricte.</li>
+        <li><strong>Peaux mates.</strong> Une peau mate peut développer des taches après une inflammation ou un acte trop agressif&nbsp;: la protection solaire fait partie des éléments choisis en conséquence.</li>
+        <li><strong>Après un acte.</strong> Suivez les soins, la protection solaire, les restrictions et le délai de contrôle indiqués par le médecin.</li>
+        <li><strong>Choix d’une technique.</strong> Pour un soin de la peau, le choix dépend notamment du type de peau (phototype) et de la saison.</li>
+      </ul>
+
+      <h3>Surveiller sa peau</h3>
+      <p>Un grain de beauté ou une autre lésion qui grossit, change de forme ou de couleur, saigne, forme une plaie ou ne cicatrise pas doit être examiné.</p>
+      <p>Le cabinet propose un examen clinique et au dermoscope des grains de beauté et des lésions nouvelles, qui changent ou qui inquiètent, ainsi que le dépistage des cancers de la peau.</p>
+
+      <!-- À COMPLÉTER par le Dr Chaibi : conseils de prévention solaire (non présents dans les cahiers). -->
+
+      <div class="note alert">
+        <p><strong>Quand consulter sans tarder&nbsp;?</strong> Une lésion qui saigne, change rapidement, devient douloureuse ou ne cicatrise pas doit être montrée à un médecin.</p>
+      </div>
+
+      <p class="seealso">Voir aussi&nbsp;: <a href="#taches">Taches pigmentaires</a> · Grains de beauté et dermoscopie · <a href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/#peau">Dermatologie médicale</a></p>
+      <a class="top" href="#guides">↑ Retour aux guides</a>
+    </article>
+
+    <!-- 5. CICATRICES -->
+    <article class="guide" id="cicatrices">
+      <p class="eyebrow">Peau</p>
+      <h2>Comprendre les cicatrices</h2>
+      <a class="theme" href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/#peau">Thème&nbsp;: Acné &amp; cicatrices</a>
+
+      <p class="lead">Toute incision ou destruction de la peau peut laisser une marque. Le but d’un traitement est la meilleure cicatrisation possible, sans promettre une cicatrice invisible.</p>
+
+      <h3>Ce qui influence une cicatrice</h3>
+      <p>Le résultat dépend de la zone, de la peau, de la tension sur la plaie, des soins et de la tendance de chacun à former une cicatrice épaisse.</p>
+
+      <h3>Cicatrices et chéloïdes</h3>
+      <p>Avant d’envisager une chirurgie, seule ou associée à d’autres traitements, le médecin évalue le type de cicatrice et son risque de récidive. Avant un geste, signalez tout antécédent de cicatrice chéloïde.</p>
+
+      <h3>Cicatrices d’acné</h3>
+      <p>Plusieurs options peuvent être discutées en consultation&nbsp;:</p>
+      <ul>
+        <li><strong>Microneedling</strong>&nbsp;: micro-perforations contrôlées qui stimulent le renouvellement de la peau, en l’absence d’infection ou d’inflammation active.</li>
+        <li><strong>Peeling</strong>&nbsp;: exfoliation médicale d’intensité variable, choisie selon le phototype.</li>
+        <li><strong>Laser CO2 fractionné</strong>, présenté sur la page Lasers médicaux.</li>
+      </ul>
+      <p>Il ne s’agit pas de changer un visage. Le plan peut être simple, progressif, ou ne comporter aucun geste. Aucun résultat précis ne peut être garanti.</p>
+
+      <h3>Après un geste chirurgical</h3>
+      <p>Les consignes de soins vous sont remises par écrit. Un contrôle de la plaie et, selon le cas, le retrait des fils sont prévus.</p>
+      <div class="note alert">
+        <p><strong>Quand contacter un médecin&nbsp;?</strong> Saignement qui persiste, douleur qui augmente, fièvre, rougeur qui s’étend, écoulement inhabituel ou malaise&nbsp;: demandez rapidement un avis médical. WhatsApp n’est pas un service d’urgence.</p>
+      </div>
+
+      <p class="seealso">Voir aussi&nbsp;: <a href="#acne">Acné&nbsp;: mieux comprendre sa peau</a> · <a href="https://dermatologue-tanger.com/chirurgiedermatologique-tanger/">Chirurgie dermatologique</a> · <a href="https://dermatologue-tanger.com/medecineesthetique-tanger/">Médecine esthétique</a></p>
+      <a class="top" href="#guides">↑ Retour aux guides</a>
+    </article>
+
+    <!-- 6. RENDEZ-VOUS -->
+    <article class="guide" id="rendez-vous">
+      <p class="eyebrow">Consultation</p>
+      <h2>Préparer votre rendez-vous</h2>
+      <a class="theme" href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/">Thème&nbsp;: Dermatologie générale</a>
+
+      <p class="lead">Les consultations se font sur rendez-vous. Appelez le secrétariat avant de vous déplacer.</p>
+
+      <h3>Prendre rendez-vous</h3>
+      <ol>
+        <li>Appelez le secrétariat au <a href="tel:+212539320407">05&nbsp;39&nbsp;32&nbsp;04&nbsp;07</a> ou écrivez sur WhatsApp au 06&nbsp;39&nbsp;32&nbsp;04&nbsp;07, aux heures d’ouverture.</li>
+        <li>Indiquez votre nom, s’il s’agit d’une première consultation ou d’un suivi, et vos disponibilités.</li>
+        <li>Le rendez-vous est confirmé quand le secrétariat vous donne le jour et l’heure.</li>
+        <li>En cas d’empêchement, prévenez le cabinet pour reporter ou annuler.</li>
+      </ol>
+      <p>Vous ne savez pas quelle rubrique choisir&nbsp;? Le secrétariat vous oriente vers le bon motif de rendez-vous. Il ne donne pas d’avis médical par téléphone.</p>
+
+      <h3>À apporter</h3>
+      <ul>
+        <li>Vos ordonnances.</li>
+        <li>La liste des traitements et des produits déjà utilisés.</li>
+        <li>Vos résultats d’examens.</li>
+        <li>Des photos montrant l’évolution du problème, si possible.</li>
+        <li>Pour un enfant, le carnet de santé. Le cabinet reçoit dès la naissance&nbsp;: nourrissons, enfants et adolescents.</li>
+      </ul>
+
+      <h3>Avant un acte de chirurgie ou de médecine esthétique</h3>
+      <ul>
+        <li>Indiquez tous vos médicaments et compléments, en particulier ceux qui fluidifient le sang. <strong>N’arrêtez aucun médicament de votre propre initiative&nbsp;:</strong> toute adaptation se décide avec vos médecins.</li>
+        <li>Signalez une allergie, un trouble de la coagulation, une grossesse ou un allaitement, un diabète, un dispositif implanté (un pacemaker par exemple), une infection ou un herpès.</li>
+        <li>Pour la médecine esthétique, apportez si possible des photos anciennes non retouchées et la liste des actes déjà réalisés.</li>
+        <li>L’indication, les bénéfices attendus, les limites, les contre-indications et les suites sont discutés en consultation. Le coût est indiqué en consultation, avant toute décision.</li>
+      </ul>
+
+      <h3>Comment se déroule la consultation</h3>
+      <ol>
+        <li><strong>Écouter et examiner.</strong> Le motif, les antécédents, les traitements déjà essayés, puis l’examen de la peau.</li>
+        <li><strong>Expliquer.</strong> Ce qui a été constaté, les examens utiles s’il y en a, les options de traitement.</li>
+        <li><strong>Suivre.</strong> L’ordonnance, les consignes, la date de contrôle si nécessaire.</li>
+      </ol>
+
+      <h3>WhatsApp&nbsp;: à quoi il sert</h3>
+      <p>Vous pouvez l’utiliser pour demander, confirmer, reporter ou annuler un rendez-vous, et, après une consultation, pour envoyer ce que le médecin vous a demandé (photo, résultat d’examen) avec votre numéro de dossier.</p>
+      <p>Il ne sert pas à obtenir un diagnostic, une ordonnance ou un avis sans consultation, ni à envoyer des photos ou des documents qui n’ont pas été demandés, ni à signaler une urgence. Les messages sont lus aux heures d’ouverture du cabinet.</p>
+      <div class="note alert">
+        <p><strong>Urgence.</strong> Le cabinet, le site et WhatsApp ne sont pas un service d’urgence. En cas de signes graves ou d’aggravation rapide, contactez les urgences.</p>
+      </div>
+
+      <p class="seealso">Voir aussi&nbsp;: <a href="https://dermatologue-tanger.com/contact/">Rendez-vous, horaires et accès</a> · <a href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/">Dermatologie médicale</a></p>
+      <a class="top" href="#guides">↑ Retour aux guides</a>
+    </article>
+  </div>
+</main>
+
+<section class="cta" aria-labelledby="rdv-titre">
+  <div class="wrap">
+    <p class="eyebrow">Cabinet du Dr Yassir Chaibi</p>
+    <h2 id="rdv-titre">Prendre rendez-vous pour une consultation</h2>
+    <p>39, avenue Prince Moulay Abdellah, 90000 Tanger<br>
+       Secrétariat&nbsp;: 05&nbsp;39&nbsp;32&nbsp;04&nbsp;07 · WhatsApp&nbsp;: 06&nbsp;39&nbsp;32&nbsp;04&nbsp;07, pour les rendez-vous et le suivi convenu</p>
+    <dl class="hours">
+      <dt>Lundi au vendredi</dt><dd>9h00–12h00 et 13h00–17h00</dd>
+      <dt>Samedi</dt><dd>10h00–13h30</dd>
+      <dt>Dimanche</dt><dd>Fermé</dd>
+    </dl>
+    <div class="btns">
+      <a class="btn" href="tel:+212539320407">Appeler le 05&nbsp;39&nbsp;32&nbsp;04&nbsp;07</a>
+      <a class="btn ghost" href="https://wa.me/212639320407?text=Bonjour%2C%20je%20souhaite%20un%20rendez-vous.%0ANom%20et%20pr%C3%A9nom%20%3A%0APremi%C3%A8re%20consultation%20ou%20suivi%20%3A%0AMotif%20g%C3%A9n%C3%A9ral%20%28peau%2C%20enfant%2C%20grain%20de%20beaut%C3%A9%2C%20chirurgie%2C%20laser%2C%20esth%C3%A9tique%29%20%3A%0ADisponibilit%C3%A9s%20%3A">Écrire sur WhatsApp</a>
+      <a class="btn ghost" href="https://maps.app.goo.gl/NuFWofurxiVVA5K78">Itinéraire</a>
+    </div>
+    <p class="legal">Les informations de ces guides sont générales et ne remplacent pas une consultation. Le site, le cabinet et WhatsApp ne sont pas un service d’urgence.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Dr Yassir Chaibi · Dermatologue · 39, avenue Prince Moulay Abdellah, 90000 Tanger · 05&nbsp;39&nbsp;32&nbsp;04&nbsp;07</p>
+    <p>Les informations de ce site sont générales et ne remplacent pas une consultation.</p>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Contact rapide">
+  <a href="tel:+212539320407">Appeler</a>
+  <a href="https://wa.me/212639320407?text=Bonjour%2C%20je%20souhaite%20un%20rendez-vous.%0ANom%20et%20pr%C3%A9nom%20%3A%0APremi%C3%A8re%20consultation%20ou%20suivi%20%3A%0AMotif%20g%C3%A9n%C3%A9ral%20%28peau%2C%20enfant%2C%20grain%20de%20beaut%C3%A9%2C%20chirurgie%2C%20laser%2C%20esth%C3%A9tique%29%20%3A%0ADisponibilit%C3%A9s%20%3A">WhatsApp</a>
+  <a href="https://maps.app.goo.gl/NuFWofurxiVVA5K78">Itinéraire</a>
+</nav>
+</body>
+</html>

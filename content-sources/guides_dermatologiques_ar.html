@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أدلة الأمراض الجلدية | الدكتور ياسر الشايبي، طبيب الأمراض الجلدية بطنجة</title>
+<meta name="description" content="ستة أدلة من عيادة الدكتور ياسر الشايبي، طبيب الأمراض الجلدية بطنجة: حب الشباب، تساقط الشعر، البقع التصبغية، الشمس، الندوب، والاستعداد للموعد.">
+
+<!--
+  NOTES POUR L’INTÉGRATION (à retirer avant mise en ligne)
+  - Contenu tiré uniquement des cahiers du 14 novembre 2026. Aucun fait médical ajouté.
+  - Guide « Le soleil et votre peau » : les cahiers ne contiennent pas de conseils de prévention
+    solaire détaillés. Texte volontairement limité ; à compléter par le Dr Chaibi si besoin.
+  - Ligne visible « Contenu médical » (relecteur + date) et balisage MedicalWebPage
+    (lastReviewed / reviewedBy) : à ajouter quand le cabinet aura validé les textes.
+  - Liens internes : seules les pages dont l’URL figure dans les cahiers sont liées.
+    « Grains de beauté et dermoscopie » (page à créer), « Lasers médicaux »,
+    « Dermatologie de l’enfant » et « Présentation du Dr Chaibi » restent en texte.
+  - Illustrations des cartes : reprendre celles du site dans .card-media.
+  - Aucune photo avant/après, aucune marque dans les titres.
+  - Version arabe : orthographe arabe du nom du Dr Chaibi et URL des pages (versions arabes du site) à valider ;
+    les liens pointent encore vers les pages françaises.
+-->
+
+<style>
+:root{
+  --bg:#faf9f4; --ink:#26352b; --muted:#5b695e; --line:#e1dfd2;
+  --sage:#8fa58a; --sage-d:#4a6548; --ochre:#d9a95a; --terra:#a9533b;
+  --serif:"Noto Naskh Arabic",Amiri,"Traditional Arabic","Times New Roman",serif;
+  --sans:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",system-ui,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.06rem;line-height:1.9}
+a{color:var(--sage-d);text-underline-offset:.15em}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.skip{position:absolute;inset-inline-start:-999px;top:0;background:#fff;padding:.5rem 1rem;z-index:20}
+.skip:focus{inset-inline-start:0}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+.eyebrow{font-size:.85rem;letter-spacing:0;text-transform:none;color:var(--muted);margin:0 0 .6rem}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.45;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:1rem}
+h2{font-size:clamp(1.6rem,3.5vw,2.1rem);margin-bottom:.75rem}
+h3{font-size:1.25rem;margin:2rem 0 .6rem}
+
+/* En-tête */
+.hero{padding:3.5rem 0 2rem}
+.intro{max-width:42rem;font-size:1.1rem;margin:0 0 1rem}
+.meta{color:var(--muted);font-size:.9rem;margin:0}
+
+/* Sommaire en cartes */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;list-style:none;margin:1rem 0 3rem;padding:0}
+.card{display:block;text-decoration:none;color:inherit}
+.card-media{display:flex;justify-content:space-between;align-items:flex-start;height:9.5rem;border-radius:1rem;padding:1rem 1.1rem;background:var(--tint);font-family:var(--serif);font-size:1.6rem;color:var(--sage-d);transition:transform .2s}
+.card:hover .card-media{transform:translateY(-2px)}
+.card-media .arrow{font-family:var(--sans);font-size:1.1rem;color:var(--ink)}
+.card .eyebrow{margin:.9rem 0 .3rem}
+.card h3{margin:0 0 .7rem;font-size:1.3rem}
+.card .more{font-size:.85rem;color:var(--ink)}
+.card:focus-visible{outline:3px solid var(--ochre);outline-offset:4px;border-radius:1rem}
+
+/* Articles */
+.guide{max-width:44rem;margin:0 auto;padding:3.5rem 0;border-top:1px solid var(--line)}
+.theme{display:inline-block;margin:.25rem 0 1.25rem;padding:.25rem .8rem;border-radius:999px;background:#ece8d7;font-size:.82rem;text-decoration:none;color:var(--ink)}
+.theme:hover{background:#e2ddc6}
+.lead{font-size:1.12rem}
+.guide p{margin:.6rem 0}
+.guide ul,.guide ol{margin:.6rem 0;padding-inline-start:1.4rem}
+.guide li{margin:.35rem 0}
+.note{margin:1.5rem 0;padding:1rem 1.2rem;border-radius:.75rem;background:#e8eee5;border-inline-start:4px solid var(--sage)}
+.note.alert{background:#f6e6df;border-inline-start-color:var(--terra)}
+.note p{margin:.2rem 0}
+.note strong{font-weight:700}
+.seealso{margin-top:2rem;font-size:.92rem;color:var(--muted)}
+.top{display:inline-block;margin-top:1rem;font-size:.85rem}
+
+/* Bloc rendez-vous */
+.cta{background:#e8eee5;padding:3.5rem 0;margin-top:1rem}
+.cta .wrap{max-width:44rem}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1.5rem;margin:1.25rem 0;font-size:.95rem}
+.hours dt{font-weight:700}
+.hours dd{margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:999px;border:1.5px solid var(--sage-d);background:var(--sage-d);color:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--sage-d)}
+.btn:hover{filter:brightness(1.08)}
+.legal{font-size:.85rem;color:var(--muted)}
+footer{padding:2.5rem 0 3rem;font-size:.85rem;color:var(--muted)}
+footer p{margin:.3rem 0}
+
+/* Barre fixe mobile */
+.bar{display:none}
+@media (max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:720px){
+  .cards{grid-template-columns:1fr}
+  .bar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:10}
+  .bar a{padding:.9rem .5rem;text-align:center;font-size:.9rem;font-weight:600;color:var(--ink);text-decoration:none}
+  .bar a+a{border-inline-start:1px solid var(--line)}
+  body{padding-bottom:3.6rem}
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#guides">انتقل إلى الأدلة</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">عيادة الدكتور ياسر الشايبي · طبيب الأمراض الجلدية بطنجة</p>
+    <h1>أدلة في الأمراض الجلدية</h1>
+    <p class="intro">ستة أدلة تساعدكم على فهم ما يجري خلال الاستشارة وعلى الاستعداد لها جيداً. وهي أدلة عامة: لا تتيح لكم التعرّف بأنفسكم على أي مرض، ولا تغني عن الفحص الطبي.</p>
+    <p class="meta">الاستشارات بموعد مسبق · بالفرنسية والعربية · 39، شارع الأمير مولاي عبد الله، طنجة</p>
+  </div>
+</header>
+
+<main id="guides">
+  <div class="wrap">
+    <nav aria-label="فهرس الأدلة">
+      <ul class="cards">
+        <li><a class="card" href="#acne">
+          <span class="card-media" style="--tint:#e9e7d6" aria-hidden="true"><span>01</span><span class="arrow">↖</span></span>
+          <p class="eyebrow">نصيحة جلدية</p>
+          <h3>حب الشباب: فهم أفضل لبشرتكم</h3>
+          <span class="more">اقرأ الدليل ←</span></a></li>
+        <li><a class="card" href="#cheveux">
+          <span class="card-media" style="--tint:#d9e2d6" aria-hidden="true"><span>02</span><span class="arrow">↖</span></span>
+          <p class="eyebrow">الشعر</p>
+          <h3>تساقط الشعر: متى تجب استشارة الطبيب؟</h3>
+          <span class="more">اقرأ الدليل ←</span></a></li>
+        <li><a class="card" href="#taches">
+          <span class="card-media" style="--tint:#ecdccb" aria-hidden="true"><span>03</span><span class="arrow">↖</span></span>
+          <p class="eyebrow">التصبغ</p>
+          <h3>البقع التصبغية</h3>
+          <span class="more">اقرأ الدليل ←</span></a></li>
+        <li><a class="card" href="#soleil">
+          <span class="card-media" style="--tint:#efe5c6" aria-hidden="true"><span>04</span><span class="arrow">↖</span></span>
+          <p class="eyebrow">الوقاية</p>
+          <h3>الشمس وبشرتكم</h3>
+          <span class="more">اقرأ الدليل ←</span></a></li>
+        <li><a class="card" href="#cicatrices">
+          <span class="card-media" style="--tint:#dfe6d9" aria-hidden="true"><span>05</span><span class="arrow">↖</span></span>
+          <p class="eyebrow">الجلد</p>
+          <h3>فهم الندوب</h3>
+          <span class="more">اقرأ الدليل ←</span></a></li>
+        <li><a class="card" href="#rendez-vous">
+          <span class="card-media" style="--tint:#d6e0d4" aria-hidden="true"><span>06</span><span class="arrow">↖</span></span>
+          <p class="eyebrow">الاستشارة</p>
+          <h3>الاستعداد لموعدكم</h3>
+          <span class="more">اقرأ الدليل ←</span></a></li>
+      </ul>
+    </nav>
+
+    <!-- 1. ACNÉ -->
+    <article class="guide" id="acne">
+      <p class="eyebrow">نصيحة جلدية</p>
+      <h2>حب الشباب: فهم أفضل لبشرتكم</h2>
+      <a class="theme" href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/#peau">المحور: حب الشباب والندوب</a>
+
+      <p class="lead">يُعالَج حب الشباب في إطار طب الأمراض الجلدية. وقبل اختيار أي علاج، تبدأ الاستشارة بوضع التشخيص: فقد تعود أعراض متشابهة إلى أمراض مختلفة.</p>
+
+      <h3>ما الذي توضّحه الاستشارة</h3>
+      <p>يهتم الطبيب أولاً بأعراضكم وتطورها، ثم يفحص الجلد. ويتوقف العلاج والمتابعة على التشخيص، والسن، والسوابق المرضية، والعلاجات الجارية، ومدى الانزعاج في الحياة اليومية.</p>
+      <p>تستقبل العيادة المرضى المصابين بحب الشباب والوردية (احمرار وبثور في الوجه)، والاحمرار المستمر، والآثار التي تخلّفها البثور.</p>
+
+      <h3>حب الشباب والعناية التجميلية</h3>
+      <p>يمكن مناقشة بعض أنواع العناية بالبشرة كإجراء مُكمِّل. وهي لا تغني عن التشخيص.</p>
+      <ul>
+        <li><strong>الهيدرا-ديرمابريجن (Hydradermabrasion).</strong> عناية تجمع بين التنظيف والتقشير واستخراج الشوائب والترطيب. تستهدف أساساً نضارة البشرة وراحتها، ولا تغني عن العلاج الطبي لحب الشباب.</li>
+        <li><strong>التقشير الكيميائي.</strong> تقشير طبي متفاوت الشدة، يمكن مناقشته في بعض حالات حب الشباب. ويسترشد الاختيار بالنمط الضوئي للبشرة (phototype) وبخطر ظهور بقع بعد التقشير.</li>
+        <li><strong>الميكرونيدلينغ (Microneedling).</strong> لا يُطرح للنقاش إلا في غياب أي عدوى أو التهاب نشط.</li>
+      </ul>
+      <div class="note">
+        <p><strong>قبل أي إجراء تجميلي،</strong> أخبروا الطبيب بوجود عدوى أو حبة التهابية أو هربس (حلأ).</p>
+      </div>
+
+      <h3>عند المراهق</h3>
+      <p>تستقبل العيادة المراهقين (حب الشباب عند المراهقين) والأطفال والرضّع. وتُقدَّم الشروح للوالدين وتُكيَّف مع سن الطفل.</p>
+
+      <h3>ما ينبغي إحضاره</h3>
+      <p>وصفاتكم الطبية، ولائحة العلاجات والمنتجات التي استعملتموها من قبل، ونتائج فحوصاتكم. وقد تفيد صور توضح تطور الحالة.</p>
+
+      <p class="seealso">انظر أيضاً: <a href="#cicatrices">فهم الندوب</a> · <a href="#rendez-vous">الاستعداد لموعدكم</a> · <a href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/#peau">طب الأمراض الجلدية</a></p>
+      <a class="top" href="#guides">↑ العودة إلى الأدلة</a>
+    </article>
+
+    <!-- 2. CHEVEUX -->
+    <article class="guide" id="cheveux">
+      <p class="eyebrow">الشعر</p>
+      <h2>تساقط الشعر: متى تجب استشارة الطبيب؟</h2>
+      <a class="theme" href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/#cheveux">المحور: الشعر وفروة الرأس</a>
+
+      <p class="lead">لا يكون لتساقط الشعر السبب نفسه دائماً. ويوجّه التشخيصَ فحصُ فروة الرأس، وتوزّع التساقط، وتطوره.</p>
+
+      <h3>الحالات التي تستقبلها العيادة</h3>
+      <ul>
+        <li>تساقط منتشر، أو تساقط مفاجئ، أو فقدان الشعر على شكل بقع.</li>
+        <li>الصلع (الصلع الأندروجيني)، وداء الثعلبة، والاشتباه في الثعلبة الندبية.</li>
+        <li>القشرة، والتهاب الجلد الدهني، والصدفية، وحكة فروة الرأس.</li>
+        <li>التهاب، أو ألم، أو قشور، أو بثور قيحية، أو الاشتباه في عدوى.</li>
+        <li>شعر هش أو سريع التكسّر، وآثار بعض التسريحات أو ممارسات العناية بالشعر.</li>
+      </ul>
+      <p>تساعد هذه اللائحة على التوجّه، لكنها لا تتيح لكم التعرّف بأنفسكم على المرض: فقد تتطلب مشكلات متشابهة المظهر علاجات مختلفة.</p>
+
+      <h3>كيف يُبحث عن السبب</h3>
+      <p>بحسب الحالة، قد يُقترح فحص بالمنظار الجلدي (التنظير الشعري، trichoscopy) أو تحاليل دم موجَّهة. وليست جميع الفحوص ضرورية لكل مريض، ولا تُجرى دائماً في اليوم نفسه.</p>
+
+      <h3>وماذا عن البلازما الغنية بالصفائح الدموية (PRP)؟</h3>
+      <p>يمكن مناقشة استعمال البلازما الغنية بالصفائح الدموية (PRP) على مستوى فروة الرأس في بعض حالات تساقط الشعر، وذلك بعد التشخيص. وهي لا تغني عن التحاليل ولا عن علاج السبب.</p>
+
+      <h3>كيس أو عقيدة في فروة الرأس</h3>
+      <p>يمكن أخذ خزعة من كيس أو عقيدة أو أي آفة أخرى في فروة الرأس، أو استئصالها. ويراعي الإجراء التروية الدموية الغزيرة في هذه المنطقة واتجاه منبت الشعر.</p>
+
+      <h3>ما ينبغي إحضاره</h3>
+      <p>وصفاتكم الطبية، ولائحة العلاجات والمنتجات التي استعملتموها من قبل، ونتائج فحوصاتكم. وقد تفيد صور توضح تطور الحالة.</p>
+
+      <p class="seealso">انظر أيضاً: <a href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/#cheveux">تساقط الشعر وأمراض فروة الرأس</a> · <a href="https://dermatologue-tanger.com/medecineesthetique-tanger/">الطب التجميلي</a> · <a href="https://dermatologue-tanger.com/chirurgiedermatologique-tanger/">الجراحة الجلدية</a></p>
+      <a class="top" href="#guides">↑ العودة إلى الأدلة</a>
+    </article>
+
+    <!-- 3. TACHES PIGMENTAIRES -->
+    <article class="guide" id="taches">
+      <p class="eyebrow">التصبغ</p>
+      <h2>البقع التصبغية</h2>
+      <a class="theme" href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/#peau">المحور: التصبغ والبقع</a>
+
+      <p class="lead">تتكفل العيادة بالبقع البنية في الوجه (الكلف)، والبهاق، وسائر اضطرابات التصبغ. ويسبق التشخيصُ أي علاج.</p>
+
+      <h3>الكلف: التشخيص والوقاية من الشمس أولاً</h3>
+      <p>يتطلب الكلف أولاً تشخيصاً ووقاية صارمة من الشمس. وتفيد بعض الإجراءات في حالات مختارة، بينما قد تزيد أخرى البقع سوءاً.</p>
+      <p>بحسب الحالة، يمكن مناقشة التقشير. ويسترشد الاختيار بالنمط الضوئي للبشرة وبخطر ظهور بقع بعد التقشير.</p>
+
+      <div class="note">
+        <p><strong>البشرة الحنطية.</strong> قد تظهر على البشرة الحنطية بقع (فرط تصبغ) بعد التهاب أو بعد إجراء مفرط العدوانية. ولذلك تُختار التقنية، وتهيئة الجلد، والوقاية من الشمس، والمتابعة وفق ذلك. فالبروتوكول الأقوى ليس هو الأفضل.</p>
+      </div>
+
+      <h3>بقعة تتغير: تُعرض على الطبيب دون تأخير</h3>
+      <p>يجب فحص أي شامة أو آفة أخرى يكبر حجمها، أو يتغير شكلها أو لونها، أو تنزف، أو تتقرح، أو لا تلتئم. وبحسب الفحص، يقترح الطبيب المراقبة، أو أخذ خزعة، أو الاستئصال.</p>
+      <p>يمكن إجراء الفحص بالمنظار الجلدي (الديرموسكوب)، وهو عدسة مكبِّرة مضاءة تُظهر تفاصيل الجلد.</p>
+      <div class="note alert">
+        <p><strong>متى تستشيرون دون تأخير؟</strong> يجب عرض أي آفة تنزف، أو تتغير بسرعة، أو تصبح مؤلمة، أو لا تلتئم على الطبيب. وفي حال ظهور أعراض شديدة أو تفاقم سريع، توجّهوا إلى المستعجلات.</p>
+      </div>
+
+      <p class="seealso">انظر أيضاً: <a href="#soleil">الشمس وبشرتكم</a> · <a href="https://dermatologue-tanger.com/medecineesthetique-tanger/">الطب التجميلي</a> · <a href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/#peau">طب الأمراض الجلدية</a></p>
+      <a class="top" href="#guides">↑ العودة إلى الأدلة</a>
+    </article>
+
+    <!-- 4. SOLEIL -->
+    <article class="guide" id="soleil">
+      <p class="eyebrow">الوقاية</p>
+      <h2>الشمس وبشرتكم</h2>
+      <a class="theme" href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/#peau">المحور: التصبغ والبقع</a>
+
+      <p class="lead">تتدخل الشمس في عدة حالات في مجال الأمراض الجلدية. وإرشادات الوقاية الدقيقة هي التي يحددها الطبيب لحالتكم.</p>
+
+      <h3>متى تكون الوقاية من الشمس جزءاً من العلاج</h3>
+      <ul>
+        <li><strong>البقع والكلف.</strong> التشخيص والوقاية من الشمس أولاً؛ ويتطلب الكلف وقاية صارمة من الشمس.</li>
+        <li><strong>البشرة الحنطية.</strong> قد تظهر على البشرة الحنطية بقع بعد التهاب أو بعد إجراء مفرط العدوانية: وتدخل الوقاية من الشمس ضمن العناصر التي تُختار وفق ذلك.</li>
+        <li><strong>بعد إجراء.</strong> اتبعوا العناية والوقاية من الشمس والقيود وموعد المراجعة التي يحددها الطبيب.</li>
+        <li><strong>اختيار التقنية.</strong> بالنسبة للعناية بالبشرة، يتوقف الاختيار خصوصاً على نوع البشرة (النمط الضوئي) وعلى الفصل.</li>
+      </ul>
+
+      <h3>مراقبة البشرة</h3>
+      <p>يجب فحص أي شامة أو آفة أخرى يكبر حجمها، أو يتغير شكلها أو لونها، أو تنزف، أو تتقرح، أو لا تلتئم.</p>
+      <p>تقدّم العيادة فحصاً سريرياً وبالمنظار الجلدي للشامات والآفات الجديدة، أو التي تتغير أو تثير القلق، إضافة إلى الكشف عن سرطانات الجلد.</p>
+
+      <!-- À COMPLÉTER par le Dr Chaibi : conseils de prévention solaire (non présents dans les cahiers). -->
+
+      <div class="note alert">
+        <p><strong>متى تستشيرون دون تأخير؟</strong> يجب عرض أي آفة تنزف، أو تتغير بسرعة، أو تصبح مؤلمة، أو لا تلتئم على الطبيب.</p>
+      </div>
+
+      <p class="seealso">انظر أيضاً: <a href="#taches">البقع التصبغية</a> · الشامات والفحص بالمنظار الجلدي · <a href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/#peau">طب الأمراض الجلدية</a></p>
+      <a class="top" href="#guides">↑ العودة إلى الأدلة</a>
+    </article>
+
+    <!-- 5. CICATRICES -->
+    <article class="guide" id="cicatrices">
+      <p class="eyebrow">الجلد</p>
+      <h2>فهم الندوب</h2>
+      <a class="theme" href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/#peau">المحور: حب الشباب والندوب</a>
+
+      <p class="lead">يمكن لأي شق أو إتلاف للجلد أن يترك أثراً. وهدف العلاج هو أفضل التئام ممكن، دون الوعد بندبة غير مرئية.</p>
+
+      <h3>ما الذي يؤثر في الندبة</h3>
+      <p>تتوقف النتيجة على المنطقة، ونوع الجلد، والشدّ الواقع على الجرح، والعناية، واستعداد كل شخص لتكوين ندبة سميكة.</p>
+
+      <h3>الندوب والكيلويد</h3>
+      <p>قبل التفكير في الجراحة، منفردة أو مقترنة بعلاجات أخرى، يقيّم الطبيب نوع الندبة وخطر نكسها. وقبل أي إجراء، أخبروا الطبيب بأي سابقة من الندوب الكيلويدية.</p>
+
+      <h3>ندوب حب الشباب</h3>
+      <p>يمكن مناقشة عدة خيارات خلال الاستشارة:</p>
+      <ul>
+        <li><strong>الميكرونيدلينغ (Microneedling)</strong>: ثقوب مجهرية مضبوطة تحفّز تجدد الجلد، في غياب أي عدوى أو التهاب نشط.</li>
+        <li><strong>التقشير</strong>: تقشير طبي متفاوت الشدة، يُختار وفق النمط الضوئي للبشرة.</li>
+        <li><strong>ليزر ثاني أكسيد الكربون التجزيئي (Fractional CO2)</strong>، المعروض في صفحة «الليزر الطبي».</li>
+      </ul>
+      <p>الهدف ليس تغيير ملامح الوجه. وقد تكون الخطة بسيطة، أو تدريجية، أو لا تتضمن أي إجراء. ولا يمكن ضمان أي نتيجة محددة.</p>
+
+      <h3>بعد إجراء جراحي</h3>
+      <p>تُسلَّم لكم تعليمات العناية كتابياً. ويُبرمج فحص للجرح، ونزع الغُرز بحسب الحالة.</p>
+      <div class="note alert">
+        <p><strong>متى تتصلون بطبيب؟</strong> نزيف مستمر، أو ألم يتزايد، أو حمى، أو احمرار يتّسع، أو سيلان غير معتاد، أو وعكة: اطلبوا رأياً طبياً بسرعة. الواتساب ليس خدمة مستعجلات.</p>
+      </div>
+
+      <p class="seealso">انظر أيضاً: <a href="#acne">حب الشباب: فهم أفضل لبشرتكم</a> · <a href="https://dermatologue-tanger.com/chirurgiedermatologique-tanger/">الجراحة الجلدية</a> · <a href="https://dermatologue-tanger.com/medecineesthetique-tanger/">الطب التجميلي</a></p>
+      <a class="top" href="#guides">↑ العودة إلى الأدلة</a>
+    </article>
+
+    <!-- 6. RENDEZ-VOUS -->
+    <article class="guide" id="rendez-vous">
+      <p class="eyebrow">الاستشارة</p>
+      <h2>الاستعداد لموعدكم</h2>
+      <a class="theme" href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/">المحور: الأمراض الجلدية العامة</a>
+
+      <p class="lead">تتم الاستشارات بموعد مسبق. اتصلوا بالسكرتارية قبل التنقل.</p>
+
+      <h3>حجز موعد</h3>
+      <ol>
+        <li>اتصلوا بالسكرتارية على الرقم <a href="tel:+212539320407"><span dir="ltr">05 39 32 04 07</span></a> أو راسلوا عبر الواتساب على الرقم <span dir="ltr">06 39 32 04 07</span>، خلال ساعات العمل.</li>
+        <li>اذكروا اسمكم، وهل يتعلق الأمر باستشارة أولى أم بمتابعة، وأوقاتكم المناسبة.</li>
+        <li>يُؤكَّد الموعد عندما تحدد لكم السكرتارية اليوم والساعة.</li>
+        <li>في حال تعذّر الحضور، أخبروا العيادة لتأجيل الموعد أو إلغائه.</li>
+      </ol>
+      <p>لا تعرفون أي خانة تختارون؟ ترشدكم السكرتارية إلى سبب الموعد المناسب. ولا تُبدي رأياً طبياً عبر الهاتف.</p>
+
+      <h3>ما ينبغي إحضاره</h3>
+      <ul>
+        <li>وصفاتكم الطبية.</li>
+        <li>لائحة العلاجات والمنتجات التي استعملتموها من قبل.</li>
+        <li>نتائج فحوصاتكم.</li>
+        <li>صور توضح تطور المشكلة، إن أمكن.</li>
+        <li>بالنسبة للطفل، دفتر الصحة. تستقبل العيادة منذ الولادة: الرضّع والأطفال والمراهقين.</li>
+      </ul>
+
+      <h3>قبل إجراء جراحي أو إجراء في الطب التجميلي</h3>
+      <ul>
+        <li>أخبروا الطبيب بجميع أدويتكم ومكملاتكم الغذائية، خاصة الأدوية المميِّعة للدم. <strong>لا توقفوا أي دواء من تلقاء أنفسكم:</strong> فأي تعديل يُقرَّر مع أطبائكم.</li>
+        <li>أخبروا الطبيب بوجود حساسية، أو اضطراب في تخثر الدم، أو حمل أو إرضاع، أو سكري، أو جهاز مزروع (منظِّم ضربات القلب مثلاً)، أو عدوى أو هربس (حلأ).</li>
+        <li>في الطب التجميلي، أحضروا إن أمكن صوراً قديمة غير معدَّلة ولائحة الإجراءات التي سبق إجراؤها.</li>
+        <li>تُناقَش خلال الاستشارة دواعي الإجراء، والفوائد المنتظرة، وحدوده، وموانعه، وما يعقبه. وتُحدَّد التكلفة خلال الاستشارة، قبل اتخاذ أي قرار.</li>
+      </ul>
+
+      <h3>كيف تجري الاستشارة</h3>
+      <ol>
+        <li><strong>الإصغاء والفحص.</strong> سبب الزيارة، والسوابق المرضية، والعلاجات التي سبق تجريبها، ثم فحص الجلد.</li>
+        <li><strong>الشرح.</strong> ما تم رصده، والفحوص المفيدة إن وُجدت، وخيارات العلاج.</li>
+        <li><strong>المتابعة.</strong> الوصفة الطبية، والتعليمات، وموعد المراجعة عند الحاجة.</li>
+      </ol>
+
+      <h3>الواتساب: لأي غرض يُستعمل</h3>
+      <p>يمكنكم استعماله لطلب موعد أو تأكيده أو تأجيله أو إلغائه، وبعد الاستشارة لإرسال ما طلبه منكم الطبيب (صورة، نتيجة فحص) مع ذكر رقم ملفكم.</p>
+      <p>ولا يصلح للحصول على تشخيص أو وصفة طبية أو رأي دون استشارة، ولا لإرسال صور أو وثائق لم تُطلب، ولا للإبلاغ عن حالة مستعجلة. وتُقرأ الرسائل خلال ساعات عمل العيادة.</p>
+      <div class="note alert">
+        <p><strong>الحالات المستعجلة.</strong> العيادة والموقع والواتساب ليست خدمة مستعجلات. في حال ظهور علامات خطيرة أو تفاقم سريع، توجّهوا إلى المستعجلات.</p>
+      </div>
+
+      <p class="seealso">انظر أيضاً: <a href="https://dermatologue-tanger.com/contact/">المواعيد وساعات العمل وكيفية الوصول</a> · <a href="https://dermatologue-tanger.com/dermatologie-medicale-tanger/">طب الأمراض الجلدية</a></p>
+      <a class="top" href="#guides">↑ العودة إلى الأدلة</a>
+    </article>
+  </div>
+</main>
+
+<section class="cta" aria-labelledby="rdv-titre">
+  <div class="wrap">
+    <p class="eyebrow">عيادة الدكتور ياسر الشايبي</p>
+    <h2 id="rdv-titre">حجز موعد استشارة</h2>
+    <p>39، شارع الأمير مولاي عبد الله، 90000 طنجة<br>
+       السكرتارية: <span dir="ltr">05 39 32 04 07</span> · الواتساب: <span dir="ltr">06 39 32 04 07</span>، للمواعيد والمتابعة المتفق عليها</p>
+    <dl class="hours">
+      <dt>من الاثنين إلى الجمعة</dt><dd>من 09:00 إلى 12:00، ومن 13:00 إلى 17:00</dd>
+      <dt>السبت</dt><dd>من 10:00 إلى 13:30</dd>
+      <dt>الأحد</dt><dd>مغلق</dd>
+    </dl>
+    <div class="btns">
+      <a class="btn" href="tel:+212539320407">اتصلوا بالرقم <span dir="ltr">05 39 32 04 07</span></a>
+      <a class="btn ghost" href="https://wa.me/212639320407?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF.%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%3A%0A%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D8%A3%D9%88%D9%84%D9%89%20%D8%A3%D9%85%20%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9%3A%0A%D8%A7%D9%84%D8%B3%D8%A8%D8%A8%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%20%28%D8%A7%D9%84%D8%AC%D9%84%D8%AF%D8%8C%20%D8%A7%D9%84%D8%B7%D9%81%D9%84%D8%8C%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D8%A7%D8%AA%D8%8C%20%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D8%AD%D8%A9%D8%8C%20%D8%A7%D9%84%D9%84%D9%8A%D8%B2%D8%B1%D8%8C%20%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D9%8A%D9%84%29%3A%0A%D8%A7%D9%84%D8%A3%D9%88%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A9%20%D9%84%D9%8A%3A">راسلونا على الواتساب</a>
+      <a class="btn ghost" href="https://maps.app.goo.gl/NuFWofurxiVVA5K78">الاتجاهات</a>
+    </div>
+    <p class="legal">المعلومات الواردة في هذه الأدلة عامة ولا تغني عن الاستشارة الطبية. والموقع والعيادة والواتساب ليست خدمة مستعجلات.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>الدكتور ياسر الشايبي · طبيب الأمراض الجلدية · 39، شارع الأمير مولاي عبد الله، 90000 طنجة · <span dir="ltr">05 39 32 04 07</span></p>
+    <p>المعلومات الواردة في هذا الموقع عامة ولا تغني عن الاستشارة الطبية.</p>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="اتصال سريع">
+  <a href="tel:+212539320407">اتصال</a>
+  <a href="https://wa.me/212639320407?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF.%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%3A%0A%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D8%A3%D9%88%D9%84%D9%89%20%D8%A3%D9%85%20%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9%3A%0A%D8%A7%D9%84%D8%B3%D8%A8%D8%A8%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%20%28%D8%A7%D9%84%D8%AC%D9%84%D8%AF%D8%8C%20%D8%A7%D9%84%D8%B7%D9%81%D9%84%D8%8C%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D8%A7%D8%AA%D8%8C%20%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D8%AD%D8%A9%D8%8C%20%D8%A7%D9%84%D9%84%D9%8A%D8%B2%D8%B1%D8%8C%20%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D9%8A%D9%84%29%3A%0A%D8%A7%D9%84%D8%A3%D9%88%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A9%20%D9%84%D9%8A%3A">واتساب</a>
+  <a href="https://maps.app.goo.gl/NuFWofurxiVVA5K78">الاتجاهات</a>
+</nav>
+</body>
+</html>
