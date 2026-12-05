@@ -1,6 +1,10 @@
 {
   "name": "cms-cms",
+<<<<<<< Updated upstream
   "version": "0.5.1",
+=======
+  "version": "0.5.2",
+>>>>>>> Stashed changes
   "private": true,
   "type": "module",
   "scripts": {
