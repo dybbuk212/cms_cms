@@ -1,4 +1,7 @@
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
+Disallow: /admin
+Disallow: /api
 
-Sitemap: https://dermatologue-tanger.com/sitemap.xml
+Sitemap: https://cms-cms.jkharchafi.workers.dev/sitemap.xml

@@ -55,5 +55,5 @@ await fs.mkdir('dist/admin',{recursive:true});await fs.rename('dist/admin.html',
 // Prevent Pages' default SPA fallback returning the homepage for deleted URLs.
 await fs.writeFile('dist/404.html','<!doctype html><html lang="fr"><meta charset="utf-8"><title>Page introuvable</title><h1>Page introuvable / الصفحة غير موجودة</h1><a href="/">Accueil / الرئيسية</a></html>');
 // Worker routing lives in worker/index.js and wrangler.jsonc.
-await fs.writeFile('dist/robots.txt',`User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: ${domain}/sitemap.xml\n`);
+await fs.writeFile('dist/robots.txt',`User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nAllow: /\nDisallow: /admin\nDisallow: /api\n\nSitemap: ${domain}/sitemap.xml\n`);
 console.log('Bilingual pages prerendered. Runtime booking/notifications are controlled by Worker variables and bindings.');

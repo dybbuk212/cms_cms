@@ -27,6 +27,15 @@ export default {
    }else response=await env.ASSETS.fetch(request);
   }catch(e){response=json({error:e.status?e.message:'Service indisponible.'},e.status||503);}
   const headers=new Headers(response.headers);
+  // RFC 8288 syntax; sitemap/robots are discovery conventions, not API claims.
+  const publicHtml = ['GET','HEAD'].includes(request.method)
+   && response.status === 200
+   && /^text\/html(?:;|$)/i.test(headers.get('Content-Type') || '')
+   && !/^\/(?:admin|api)(?:\/|$)/.test(path);
+  if(publicHtml){
+   headers.append('Link',`<${requestUrl.origin}/sitemap.xml>; rel="sitemap"; type="application/xml"`);
+   headers.append('Link',`<${requestUrl.origin}/robots.txt>; rel="robots"; type="text/plain"`);
+  }
   headers.set('X-Content-Type-Options','nosniff');headers.set('Referrer-Policy','strict-origin-when-cross-origin');
   // Préproduction : jamais indexée. L'en-tête disparaît seul sur le vrai domaine.
   if(requestUrl.hostname.endsWith('.workers.dev'))headers.set('X-Robots-Tag','noindex, nofollow');
