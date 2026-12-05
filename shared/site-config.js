@@ -11,6 +11,7 @@ export const site = {
   mapUrl: 'https://maps.app.goo.gl/NuFWofurxiVVA5K78',
   // URL réelles uniquement : fiche Google, Facebook, Instagram, annuaires (DabaDoc, med.ma...)
   sameAs: [],
+  areaServed: ['Tanger'], // communes réellement desservies ; retirer ce qui ne l'est pas
   doctor: {
     jobTitle: { fr: 'Dermatologue', ar: 'طبيب الأمراض الجلدية' },
     // À fournir par le docteur ; ne rien inventer. Exemple : ['Faculté de médecine de Rabat']
@@ -22,5 +23,6 @@ export const site = {
     { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '13:00', closes: '17:00' },
     { days: ['Saturday'], opens: '10:00', closes: '13:30' }
   ],
+  servicePagesApproved: false, // Mettre à true seulement après validation médecin + relecture arabe des 10 textes.
   homeUpdated: undefined // lastmod de l'accueil : à modifier quand le contenu change réellement
 };

@@ -30,12 +30,19 @@ export function entityNodes(origin, lang) {
     ...(site.geo ? {geo: {'@type': 'GeoCoordinates', latitude: site.geo.latitude, longitude: site.geo.longitude}} : {}), hasMap: site.mapUrl,
     openingHoursSpecification: site.hours.map(h => ({'@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes})),
     contactPoint: {'@type': 'ContactPoint', telephone: site.phone, contactType: 'appointments', availableLanguage: ['French', 'Arabic']},
-    employee: {'@id': origin + '/#docteur'}
+    employee: {'@id': origin + '/#docteur'}, logo: origin + '/img/logo.png',
+    areaServed: site.areaServed.map(name => ({'@type': 'City', name})),
+    knowsLanguage: ['fr', 'ar'],
+    availableService: [
+      {'@type': 'MedicalProcedure', name: L === 'ar' ? 'فحص الشامات بالمنظار الجلدي' : 'Dermoscopie des grains de beauté'},
+      {'@type': 'MedicalTherapy', name: L === 'ar' ? 'استشارة في طب الجلد' : 'Consultation de dermatologie médicale'},
+      {'@type': 'MedicalProcedure', name: L === 'ar' ? 'الجراحة الجلدية' : 'Chirurgie dermatologique'}
+    ]
   };
   if (site.sameAs.length) cabinet.sameAs = site.sameAs;
   const person = {
     '@type': 'Person', '@id': origin + '/#docteur', name: site.name[L], jobTitle: site.doctor.jobTitle[L], image: img, url: origin + homePath(L),
-    knowsLanguage: site.doctor.languages, knowsAbout: 'Dermatology', worksFor: {'@id': origin + '/#cabinet'}
+    knowsLanguage: site.doctor.languages, knowsAbout: ['Dermatology', 'Dermoscopy', 'Dermatologic surgery'], worksFor: {'@id': origin + '/#cabinet'}
   };
   if (site.doctor.alumniOf.length) person.alumniOf = site.doctor.alumniOf.map(name => ({'@type': 'EducationalOrganization', name}));
   if (site.sameAs.length) person.sameAs = site.sameAs;
