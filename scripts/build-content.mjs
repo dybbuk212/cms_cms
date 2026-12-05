@@ -94,11 +94,7 @@ export async function buildContentPages({domain, dist = 'dist', strict = process
   // Accueil FR/AR
   manifest.unshift({alt: {fr: homePath('fr'), ar: homePath('ar')}, paths: {fr: homePath('fr'), ar: homePath('ar')}, lastmod: site.homeUpdated});
 
-<<<<<<< Updated upstream
-  for(const slug of ['mentions-legales','confidentialite','cookies']) manifest.push({paths:{fr:'/'+slug,ar:'/ar/'+slug},alt:{fr:'/'+slug,ar:'/ar/'+slug}});
-=======
   // Pages légales préparatoires en noindex : volontairement exclues du sitemap.
->>>>>>> Stashed changes
   await fs.writeFile(path.join(dist, 'seo-manifest.json'), JSON.stringify({generated: new Date().toISOString(), pages: manifest}));
   await fs.mkdir(path.join(dist, 'img'), {recursive: true});
   await fs.copyFile('src/assets/doctor.webp', path.join(dist, 'img/doctor.webp')); // image des Open Graph et du JSON-LD

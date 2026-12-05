@@ -39,15 +39,11 @@ for (const [url, a] of Object.entries(alts)) for (const [lang, target] of Object
 // sitemap : chaque adresse du manifeste doit exister
 try {
   const man = JSON.parse(await fs.readFile(path.join(dist, 'seo-manifest.json'), 'utf8'));
-<<<<<<< Updated upstream
-  for (const p of man.pages) for (const loc of Object.values(p.paths)) if (!(await exists(loc))) errors.push(`sitemap: ${loc} n'existe pas dans dist`);
-=======
   for (const p of man.pages) for (const loc of Object.values(p.paths)) {
     if (!(await exists(loc))) errors.push(`sitemap: ${loc} n'existe pas dans dist`);
     const target=pages[loc]||pages[loc.replace(/\/$/,'')];
     if(target && /noindex/.test(target.match(/<meta name="robots"[^>]*>/)?.[0]||'')) errors.push(`sitemap: ${loc} est marqué noindex`);
   }
->>>>>>> Stashed changes
   console.log(`Sitemap : ${man.pages.reduce((n, p) => n + Object.keys(p.paths).length, 0)} adresses (hors articles D1).`);
 } catch { errors.push('dist/seo-manifest.json manquant'); }
 const robots = await fs.readFile(path.join(dist, 'robots.txt'), 'utf8').catch(() => '');

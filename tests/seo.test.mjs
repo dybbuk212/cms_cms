@@ -40,11 +40,7 @@ test('Les liens #conseils des guides deviennent de vrais liens', async () => {
 });
 test('Index /conseils/ et JSON-LD d’accueil valides', () => {
   assert.equal(ld(renderIndex({origin, lang: 'fr', items: [{title: 'A', description: 'd', updated: '2026-12-05', path: '/conseils/a/'}], altPaths: null}))[0]['@graph'][0]['@type'], 'CollectionPage');
-<<<<<<< Updated upstream
-  assert.ok(JSON.parse(homeJsonLd(origin, 'ar', {title: 't', description: 'd'}).replace(/^<script[^>]*>|<\/script>$/gi, ''))['@graph'].length >= 4);
-=======
   assert.ok(JSON.parse(homeJsonLd(origin, 'ar', {title: 't', description: 'd'}).replace(/^<script[^>]*>|<\/script>$/g, ''))['@graph'].length >= 4);
->>>>>>> Stashed changes
 });
 test('Sitemap : hreflang et lastmod, repli sans manifeste', async () => {
   const manifest = {pages: [{alt: {fr: '/conseils/a/', ar: '/ar/conseils/a/'}, paths: {fr: '/conseils/a/', ar: '/ar/conseils/a/'}, lastmod: '2026-12-05'}]};
