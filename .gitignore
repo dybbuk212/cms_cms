@@ -22,3 +22,6 @@ private-exports/
 *.sqlite
 *.sqlite3
 *.db
+
+/sauvegarde-privee-avant-v05.sql
+/sauvegarde-*.sql

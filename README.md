@@ -1,3 +1,7 @@
+IMPORTANT v0.5.1 : lire LIRE-EN-PREMIER-v051.md en premier. Aucune nouvelle migration SEO.
+
+MISE À JOUR v0.5 : lire DÉMARRER-v05.md EN PREMIER. Les instructions ci-dessous concernent le socle v0.4. Votre 0004 est déjà appliquée : ne pas la rejouer. Seule 0005 est nouvelle pour cette installation.
+
 # Dr Chaibi — v0.4.0, back-office clinique intégré
 
 Projet complet React + Cloudflare Workers. Même Worker `cms-cms`, même D1 `dermatologue-tanger-cms`, même accès `/admin/`, site public français et arabe conservé. Le correctif CI des fuseaux horaires est inclus.

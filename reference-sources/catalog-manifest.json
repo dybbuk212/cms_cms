@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "cim10": 100,
+    "ngap": 88,
+    "medications": 5917
+  },
+  "medications": "Historical 2014, read-only, not an active prescribing catalogue",
+  "ngap": "No monetary key values supplied; 12 source anomalies, no automatic tariff calculations",
+  "source_sha256": {
+    "cloudflare_d1_medical_schema mutuelle.zip": "516c13804cc1923456ce9aaa17cdcca51e3eb418988506b09f3f82d06d88da76",
+    "ref-des-medicaments-cnops-2014.xlsx": "e625e9f1db6193cde2db9f39853f2261d3a5c1bae03d1cbc4ac4809013f650d3",
+    "ng-nomenclature-export cim10.zip": "5f9df0a20b3c505f6b78281f81cc96797d612d49475ff08c8dcb1d33a8dc1c01"
+  }
+}

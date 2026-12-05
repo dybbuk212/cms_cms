@@ -9,6 +9,11 @@ export async function clinicalRoute({request,env},user,path){
  const db=env.DB,method=request.method,url=new URL(request.url);permit(user,['doctor','secretary']);
  if(env.CLINICAL_ENABLED!=='true')fail('Module clinique non activé. Appliquez la migration 0004 et vérifiez la configuration.',503);
  const one=async(sql,...p)=>db.prepare(sql).bind(...p).first();
+ if(path==='clinical/references'&&method==='GET'){
+  permit(user,['doctor']);const kind=url.searchParams.get('kind');if(!['cim10','ngap','medications'].includes(kind))fail('Référentiel invalide.');
+  const term=(url.searchParams.get('q')||'').slice(0,100).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();if(term.length<2)return json([]);
+  const q='%'+term.replace(/[!%_]/g,x=>'!'+x)+'%';const rows=(await db.prepare("SELECT code,label,source,payload_json FROM clinical_reference_catalog WHERE kind=? AND search_text LIKE ? ESCAPE '!' ORDER BY label LIMIT 30").bind(kind,q).all()).results;return json(rows.map(row=>({...row,payload:JSON.parse(row.payload_json),payload_json:undefined})));
+ }
  if(path==='clinical/patients'&&method==='GET'){
   const q=(url.searchParams.get('q')||'').slice(0,150);const rows=(await db.prepare('SELECT * FROM clinical_patients WHERE full_name LIKE ? OR cin=? ORDER BY updated_at DESC LIMIT 100').bind('%'+q+'%',q.toUpperCase()).all()).results;await audit(db,user,'read-list','patients','max-100');return json(rows);
  }
@@ -82,7 +87,8 @@ export async function clinicalRoute({request,env},user,path){
    }
    // No clinical notes, diagnosis or medical plan in printable administrative snapshots.
    const printable={acts:data.acts,medications:d.type==='prescription'?data.medications:[],advice:d.type==='prescription'?data.advice:''};
-   const eid=crypto.randomUUID(),snapshot={id:eid,type:d.type,consultationId:vid,version:c.version,patient:p,provider:frozen.provider,insurance,data:printable,totalCentimes:totalCentimes(data),careDate:c.started_at,careLocalDate:localParts(c.started_at).date,generatedAt:now(),generatedLocalDate:localParts(now()).date,validatedBy:c.validated_by};
+   let form=null;if(d.form){if(d.type!=='insurance-preparation'||!insurance||!['CNSS','CNOPS'].includes(insurance.organization))fail('Modèle indisponible pour cette affiliation.');if(!['full','fields'].includes(d.form.mode)||d.form.ack!==true)fail('Confirmez le caractère SPECIMEN du document.');const dx=Number(d.form.dx||0),dy=Number(d.form.dy||0);if(!Number.isFinite(dx)||!Number.isFinite(dy)||Math.abs(dx)>30||Math.abs(dy)>30)fail('Décalage maximal : 30 mm.');form={organization:insurance.organization,mode:d.form.mode,dx,dy,templateVersion:'specimen-2020-v1',templateSha256:insurance.organization==='CNSS'?'25a3c383547769440f015f2a01fdddff3bd854bef86cceed91eefbb8efb6dc48':'439e5cb82c3520984b4602f9d9204dc010bc60b60a53645e2d55d24e4cc862e4',testOnly:true};}
+   const eid=crypto.randomUUID(),snapshot={id:eid,type:d.type,consultationId:vid,version:c.version,patient:p,provider:frozen.provider,insurance,form,data:printable,totalCentimes:totalCentimes(data),careDate:c.started_at,careLocalDate:localParts(c.started_at).date,generatedAt:now(),generatedLocalDate:localParts(now()).date,validatedBy:c.validated_by};
    // A concurrent edit invalidates this request rather than exporting a stale draft.
    const r=await db.prepare("INSERT INTO clinical_document_events(id,consultation_id,version,type,snapshot_json,created_by,created_at) SELECT ?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM clinical_consultations WHERE id=? AND version=? AND status='validated')").bind(eid,vid,c.version,d.type,JSON.stringify(snapshot),user.email,snapshot.generatedAt,vid,c.version).run();if(!r.meta.changes)fail('Version modifiée. Actualisez.',409);
    await audit(db,user,'generate:'+d.type,'consultation',vid);return json(snapshot,201);

@@ -1,3 +1,5 @@
+MISE À JOUR v0.5 : lire DÉMARRER-v05.md EN PREMIER. Les instructions ci-dessous concernent le socle v0.4. Votre 0004 est déjà appliquée : ne pas la rejouer. Seule 0005 est nouvelle pour cette installation.
+
 # Validation locale v0.4.0
 
 ## Exécuté

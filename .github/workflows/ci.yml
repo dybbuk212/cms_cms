@@ -19,4 +19,5 @@ jobs:
       - run: npm run test:clinical
       - run: python3 tests/agenda-sql.py
       - run: npm run build
+      - run: npm run seo:check
       - run: npm run check:worker

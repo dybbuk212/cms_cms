@@ -59,3 +59,5 @@ html[dir=rtl] .identity-pill{padding:9px 15px 9px 24px}html[dir=rtl] .identity-p
 
 /* Lecture des articles : même fenêtre et mêmes couleurs, styles limités au contenu. */
 .patient-article{font-size:14px;line-height:1.85;color:var(--muted);overflow-wrap:anywhere}.patient-article p{margin:15px 0}.patient-article h3{color:var(--green)}.patient-article ul,.patient-article ol{padding-inline-start:23px}.patient-article li{margin:9px 0}.patient-article .note{background:var(--cream);padding:12px 17px;margin:20px 0}.patient-article .note p{margin:0}.patient-article a{text-decoration:underline;text-underline-offset:3px}.patient-article .seealso{border-top:1px solid var(--line);padding-top:18px;font-size:12px}footer .legal-links a{display:inline-flex;align-items:center;gap:7px}footer .legal-links svg{flex-shrink:0}
+
+a.guide{text-decoration:none}.all-guides{margin:28px 0 0;font-size:16px}

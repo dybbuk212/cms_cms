@@ -1,14 +1,19 @@
 import {DatabaseSync} from 'node:sqlite';
 import fs from 'node:fs';import assert from 'node:assert/strict';
 import {clinicalRoute} from '../functions/_lib/clinical.js';
-const sql=new DatabaseSync(':memory:');sql.exec('PRAGMA foreign_keys=ON');for(const f of ['0001_initial.sql','0002_agenda.sql','0003_appointment_details.sql','0004_clinical_workspace.sql'])sql.exec(fs.readFileSync(new URL('../migrations/'+f,import.meta.url),'utf8'));
+const sql=new DatabaseSync(':memory:');sql.exec('PRAGMA foreign_keys=ON');for(const f of ['0001_initial.sql','0002_agenda.sql','0003_appointment_details.sql','0004_clinical_workspace.sql','0005_reference_catalogs.sql'])sql.exec(fs.readFileSync(new URL('../migrations/'+f,import.meta.url),'utf8'));
 const db={prepare(query){let params=[];return {bind(...p){params=p;return this;},async first(){return sql.prepare(query).get(...params)||null;},async all(){return {results:sql.prepare(query).all(...params)};},async run(){return {meta:{changes:Number(sql.prepare(query).run(...params).changes)}};}};},async batch(statements){sql.exec('BEGIN');try{const out=[];for(const st of statements)out.push(await st.run());sql.exec('COMMIT');return out;}catch(e){sql.exec('ROLLBACK');throw e;}}};
 const doctor={email:'doctor@example.org',role:'doctor'},secretary={email:'secretary@example.org',role:'secretary'},mod={email:'moderator@example.org',role:'moderator'};
 const env={DB:db,CLINICAL_ENABLED:'true'};
-async function run(path,method='GET',body,user=doctor,extra={}){const response=await clinicalRoute({request:new Request('https://example.org/api/admin/clinical/'+path,{method,headers:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)}),env:{...env,...extra}},user,'clinical/'+path);return response.json();}
+async function run(path,method='GET',body,user=doctor,extra={}){const response=await clinicalRoute({request:new Request('https://example.org/api/admin/clinical/'+path,{method,headers:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)}),env:{...env,...extra}},user,'clinical/'+path.split('?')[0]);return response.json();}
 const reject=async(fn,status)=>assert.rejects(fn,e=>e.status===status||/constraint failed|CLINICAL_LINK_INVALID/.test(e.message));
 const input={full_name:'PATIENT TEST',birth_date:'1990-03-07',sex:'U',cin:'AB123456',phone:'0600000000',email:'',address:'Adresse fictive'};
 try{
+ assert.equal(sql.prepare('SELECT count(*) n FROM clinical_reference_catalog').get().n,6105);
+ await reject(()=>run('references?kind=cim10&q=L40','GET',undefined,secretary),403);
+ const codes=await run('references?kind=cim10&q=L40');assert(codes.some(r=>r.code==='L40'));
+ assert.equal((await run('references?kind=cim10&q=%25')).length,0);
+ const meds=await run('references?kind=medications&q=fluconazole');assert(meds.length>0);assert(meds[0].source.includes('2014'));
  await reject(()=>run('patients','GET',undefined,mod),403);await reject(()=>run('patients','GET',undefined,doctor,{CLINICAL_ENABLED:'false'}),503);
  await reject(()=>run('patients','POST',{...input,birth_date:'2026-02-30'}),400);
  const p=await run('patients','POST',input,secretary);const other=await run('patients','POST',{...input,full_name:'TITULAIRE TEST',cin:'CD654321'});
@@ -35,6 +40,10 @@ try{
  const cov=await run('coverages','POST',{patientId:p.id,insuredPatientId:other.id,organization:'CNSS',membershipNumber:'AFF-TEST',relationship:'CHILD',validFrom:'2020-01-01',validUntil:'2030-12-31'},secretary);
  await reject(()=>run('coverages','POST',{patientId:p.id,insuredPatientId:p.id,organization:'CNSS',membershipNumber:'OTHER',relationship:'CHILD'}),400);
  const sheet=await run('consultations/'+v.id+'/documents','POST',{type:'insurance-preparation',coverageId:cov.id,version:3});assert.equal(sheet.insurance.insured.full_name,'TITULAIRE TEST');assert.equal(sheet.type,'insurance-preparation');
+ await reject(()=>run('consultations/'+v.id+'/documents','POST',{type:'insurance-preparation',coverageId:cov.id,version:3,form:{mode:'fields',ack:false}}),400);
+ await reject(()=>run('consultations/'+v.id+'/documents','POST',{type:'insurance-preparation',coverageId:cov.id,version:3,form:{mode:'fields',ack:true,dx:31}}),400);
+ const form=await run('consultations/'+v.id+'/documents','POST',{type:'insurance-preparation',coverageId:cov.id,version:3,form:{mode:'fields',ack:true,dx:2,dy:-1}});assert.equal(form.form.testOnly,true);assert.equal(form.form.dx,2);assert.equal((await run('documents/'+form.id)).form.mode,'fields');assert(!JSON.stringify(form).includes('SECRET'));
+
  await run('consultations/'+v.id,'PATCH',{action:'reopen',version:3,reason:'Correction test'});assert.equal((await run('consultations/'+v.id)).version,4);assert.equal(sql.prepare('SELECT count(*) AS n FROM clinical_revisions').get().n,1);
  await reject(()=>run('consultations/'+v.id+'/documents','POST',{type:'fees',version:3}),409);
  await run('consultations/'+v.id,'PATCH',{action:'validate',version:4,data,acknowledged:true,patientVersion:2});assert.equal(sql.prepare('SELECT count(*) AS n FROM clinical_revisions').get().n,2);
